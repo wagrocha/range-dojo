@@ -805,6 +805,29 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .x1-dec .btn{align-self:flex-start}
 .x1-graf .rg{pointer-events:none}
 .x1-graf .legend{margin-top:8px}
+
+.marco-premio{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.marco-premio span{padding:6px 12px;border-radius:12px;font-weight:900;background:linear-gradient(180deg,#ffd77a,#d6a03a);color:#1a1205;box-shadow:0 0 18px rgba(255,200,80,.4);animation:marco-sobe .5s .3s both cubic-bezier(.2,1.4,.4,1)}
+.marcos span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.marcos span small{font-size:9.5px;font-weight:700;opacity:.8}
+
+/* Trio: dois bots lado a lado no topo da mesa */
+.dx-vils{display:flex;justify-content:space-between;gap:6px}
+.dx-vils .dx-seat{flex:1;min-width:0}
+.dx-vils .dx-info{padding-right:8px;gap:6px}
+.dx-vils .dx-nm b{max-width:72px;font-size:12.5px}
+.dx-vils .cards{--cw:clamp(28px,min(8.5vw,5.4dvh),40px)!important}
+.dx-vils .dx-avw,.dx-vils .dx-bot{width:34px;height:34px}
+.dx-vils .dx-avw .dx-bot{width:32px;height:32px}
+.dx-vils .dx-bot b{font-size:16px}
+.dx-vils .dx-fala{font-size:10.5px;padding:1px 6px}
+.dx-seat.fora{opacity:.45;justify-content:center}
+.dx-vils .dx-info{position:relative}
+.dx-vils .dx-fala{position:absolute!important;top:calc(100% + 4px);left:50%;transform:translateX(-50%)!important;margin:0;z-index:2}
+.dx-vils .dx-seat{align-items:center}
+.dx-vils .dx-btn{right:-6px;top:-8px}
+.dx-vils .dx-aposta{margin-top:24px!important}
+@media (max-width:380px){.dx-b{font-size:14px;padding:0 4px}}
 </style>
 </head>
 <body>
@@ -828,7 +851,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=a70378153f';
+    s.src = 'app.js?v=9ec23f3af6';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
