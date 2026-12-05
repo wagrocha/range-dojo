@@ -828,6 +828,16 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .dx-vils .dx-btn{right:-6px;top:-8px}
 .dx-vils .dx-aposta{margin-top:24px!important}
 @media (max-width:380px){.dx-b{font-size:14px;padding:0 4px}}
+
+/* chama da liga */
+.lc-chama{position:absolute;top:8px;right:8px;z-index:2;font-size:12px;font-weight:900;padding:2px 7px;border-radius:10px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);color:#cfc8bb}
+.lc-chama.ok{color:#ffd27a;border-color:rgba(255,160,50,.7);box-shadow:0 0 10px rgba(255,110,20,.45)}
+.lc-chama.risco{color:#ff9a7a;border-color:rgba(255,90,60,.7);animation:ofen-pulsa 2.2s ease-in-out infinite}
+.lh-chama{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);color:#d9d2c5}
+.lh-chama.ok{border-color:rgba(255,160,50,.7);color:#ffd27a}
+.lh-chama.risco{border-color:rgba(255,90,60,.7);color:#ff9a7a}
+.ch-ok{font-size:12px;font-weight:800;color:#ffb04a}
+.ch-falta{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -851,7 +861,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=9ec23f3af6';
+    s.src = 'app.js?v=b39f0845ee';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
