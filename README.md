@@ -1,4 +1,4 @@
-# Range Dojo
+# Dojo Range
 
 Treinador de poker em formato de jogo.
 
