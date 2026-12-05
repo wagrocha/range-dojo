@@ -777,6 +777,34 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .dx-tempo{height:30px;flex:none}
 .dx-tempo .oculto{visibility:hidden}
 @media (max-height:700px){.dx-tams,.dx-linha{height:32px}.dx-bts{height:46px}.dx-tempo{height:26px}}
+
+/* ---------- Duelo x1: resultado e revisão ---------- */
+.x1-resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.x1-resumo>div{display:flex;flex-direction:column;align-items:center;padding:9px 6px;border-radius:12px;background:linear-gradient(180deg,#1b1815,#12100e);border:1px solid var(--line)}
+.x1-resumo b{font-size:20px}
+.x1-resumo small{font-size:11px;color:var(--muted);text-align:center}
+.x1-revnav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.x1-filtro{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:6px 0 8px;justify-content:center}
+.x1-mao{padding:12px;border-radius:var(--r);background:linear-gradient(180deg,#1b1815,#12100e);border:1px solid var(--line)}
+.x1-log{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.x1-rua b{color:var(--text);margin-right:4px}
+.x1-rua span.eu{color:#ffd77a}
+.x1-dec{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:#14110e;display:flex;flex-direction:column;gap:6px}
+.x1-dec.ok{border-color:rgba(34,197,94,.55)}
+.x1-dec.ok .row span{color:var(--green);font-weight:800;font-size:12.5px}
+.x1-dec.mal{border-color:rgba(239,68,68,.6)}
+.x1-dec.mal .row span{color:var(--red);font-weight:800;font-size:12.5px}
+.x1-dec.meio .row span{color:var(--amber);font-weight:800;font-size:12.5px}
+.x1-frs{display:flex;flex-direction:column;gap:4px}
+.x1-frs>div{display:grid;grid-template-columns:68px 1fr 38px;align-items:center;gap:8px;font-size:12.5px}
+.x1-frs i{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.x1-frs u{display:block;height:100%;background:#8a7a5c;border-radius:inherit}
+.x1-frs .sel span{font-weight:800;color:#ffd77a}
+.x1-frs .sel u{background:var(--gold)}
+.x1-frs b{text-align:right}
+.x1-dec .btn{align-self:flex-start}
+.x1-graf .rg{pointer-events:none}
+.x1-graf .legend{margin-top:8px}
 </style>
 </head>
 <body>
@@ -800,7 +828,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=4334dd06d8';
+    s.src = 'app.js?v=a70378153f';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
