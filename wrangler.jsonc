@@ -1,0 +1,6 @@
+{
+  // Dojo Range: site estático servido pelo Cloudflare Workers
+  "name": "dojo-range",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
