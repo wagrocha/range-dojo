@@ -2,8 +2,8 @@
    A página e o pacote do app ficam guardados no aparelho: abre na hora e
    funciona sem internet. A cada versão nova, o nome do cache muda e a
    versão antiga é apagada. */
-const CACHE = 'rangedojo-d21a0418cd';
-const BASE = ['./', 'index.html', 'app.js?v=d21a0418cd', 'manifest.webmanifest',
+const CACHE = 'rangedojo-467b24ad29';
+const BASE = ['./', 'index.html', 'app.js?v=467b24ad29', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));

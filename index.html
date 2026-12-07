@@ -880,6 +880,29 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .dx-seg.alerta{color:var(--red)}
 .pv-pulso{width:14px;height:14px;margin:18px auto 0;border-radius:50%;background:var(--gold);animation:pvpulso 1.4s ease-in-out infinite}
 @keyframes pvpulso{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+
+/* ---- ícones ---- */
+/* o traço acompanha o texto: o mesmo ícone serve em dourado, vermelho ou branco */
+.i{width:1.05em;height:1.05em;flex:none;vertical-align:-.16em}
+.i.ouro{color:var(--gold)} .i.fogo{color:#ff8a4c} .i.gelo{color:#8fd8ff}
+/* dentro da chama da liga, a cor é a do estado (garantida, em risco) */
+.lc-chama .i,.lh-chama .i,.ch-ok .i,.btn.pri .i.ouro{color:inherit}
+.ic svg{width:19px;height:19px}
+.tile .ic svg{width:18px;height:18px}
+.fotoedit .i{width:17px;height:17px}
+.lives .i{width:17px;height:17px;color:var(--red)}
+.x1-resumo .i,.rec .i{width:1em;height:1em}
+.od i .i{width:13px;height:13px}
+.ach .e .i{width:24px;height:24px}
+.spots .i,.pill .i,.ca .i,.li .i{width:15px;height:15px}
+.btn.sm.duel .i{width:17px;height:17px}
+.tabs .i{width:15px;height:15px}
+@media (max-height:700px){.tile .ic svg{width:16px;height:16px}}
+/* 1º, 2º e 3º: medalha com o número dentro, no lugar dos emojis */
+.med{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:900;color:#1d1408;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.med.m0{background:linear-gradient(180deg,#ffeaa8,#d7a235)}
+.med.m1{background:linear-gradient(180deg,#f2f5f8,#a6aeb6)}
+.med.m2{background:linear-gradient(180deg,#f3c38c,#ad6c33)}
 </style>
 </head>
 <body>
@@ -903,7 +926,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=d21a0418cd';
+    s.src = 'app.js?v=467b24ad29';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
