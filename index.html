@@ -1042,6 +1042,33 @@ body.playing #qbox.center .small.muted{font-size:14px}
 .hdet summary{list-style:none}.hdet summary::-webkit-details-marker{display:none}
 @media (max-width:380px){body.playing #qbox.center .stat .k{font-size:10.5px;letter-spacing:.03em}}
 .ic-c .i{width:14px;height:14px;vertical-align:-2px}
+
+/* ===== auditoria UX: 10 melhorias ===== */
+/* 1. avisos embaixo (acima da navegação), sem cobrir título */
+.toast{top:auto;bottom:calc(var(--safe-b,0px) + 92px)}
+body.playing .toast{top:calc(var(--safe-t) + 62px);bottom:auto}
+/* 2. cabeçalho: título corta com reticências, XP nunca sai da tela */
+.topbar .back-btn,.topbar .chip-xp{flex:none}
+.topbar #top-title{display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-xp{max-width:46vw;overflow:hidden}
+html,body{max-width:100%;overflow-x:hidden}
+/* 3. área de toque de 44px sem mudar o desenho */
+.seg button,.tabs button,.spots button,.btn.sm,.lab2 .seg button{position:relative}
+.seg button::after,.tabs button::after,.spots button::after,.btn.sm::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:max(100%,44px);transform:translateY(-50%)}
+.seg button::after,.tabs button::after{left:0;right:0}
+/* 4. x1: sem botões fantasma enquanto espera */
+.dx-bts.off{visibility:hidden}
+/* 6. loja: preço sem saldo legível */
+.btn.sm.semsaldo[disabled]{opacity:.7}
+.falta{color:var(--amber)}
+/* 7. liga: atalhos em uma linha */
+.grid3>.btn{padding-left:6px;padding-right:6px;white-space:nowrap}
+.seg button,.tabs button{min-height:38px}
+.lab2 .seg{overflow:visible}
+.lab2 .seg button{min-height:0}
+.spots.scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:26px}
+.legend.chips{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:22px}
+@media (min-width:900px){.legend.chips{-webkit-mask-image:none;mask-image:none;padding-right:0}}
 </style>
 </head>
 <body>
@@ -1065,7 +1092,7 @@ body.playing #qbox.center .small.muted{font-size:14px}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=cddf559afb';
+    s.src = 'app.js?v=a8063e8db8';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
