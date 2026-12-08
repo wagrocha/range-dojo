@@ -701,8 +701,8 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .dx-seat.fold .dx-info{opacity:.5}
 .dx-cartas{position:relative;display:flex;flex-direction:column;align-items:center}
 .dx-seat .cards{gap:4px}
-.dx-seat.vil .cards{--cw:clamp(34px,min(10vw,6.2dvh),48px)}
-.dx-seat.eu .cards{--cw:clamp(46px,min(15vw,9dvh),68px)}
+.dx-seat.vil .cards{--cw:calc(var(--k,1) * clamp(34px,min(10vw,6.2dvh),48px))}
+.dx-seat.eu .cards{--cw:calc(var(--k,1) * clamp(46px,min(15vw,9dvh),68px))}
 .pc.back{background:repeating-linear-gradient(45deg,#7a1418 0 5px,#5a0d11 5px 10px);border:2px solid #f0e6d2;box-shadow:0 6px 14px -6px rgba(0,0,0,.8)}
 .pc.slot{background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 .dx-jogo{margin-top:3px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#e8e2d6}
@@ -733,7 +733,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .ficha{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#ef4444 0 35%,#fff 36% 44%,#ef4444 45%);border:1.5px dashed #fff;box-sizing:border-box}
 .dx-centro{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
 .dx-board{display:flex;gap:4px}
-.dx-board .pc{--cw:clamp(34px,min(12vw,7.2dvh),56px)}
+.dx-board .pc{--cw:calc(var(--k,1) * clamp(34px,min(12vw,7.2dvh),56px))}
 .dx-pot{font-size:13px;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.4)}
 .dx-pot b{color:#ffd77a}
 .dx-res{position:relative;display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:8px 18px;border-radius:14px;font-weight:900;font-size:17px;background:rgba(8,6,4,.92);border:1.5px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.6);animation:dx-res .3s ease-out;cursor:pointer;z-index:3}
@@ -816,7 +816,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .dx-vils .dx-seat{flex:1;min-width:0}
 .dx-vils .dx-info{padding-right:8px;gap:6px}
 .dx-vils .dx-nm b{max-width:72px;font-size:12.5px}
-.dx-vils .cards{--cw:clamp(28px,min(8.5vw,5.4dvh),40px)!important}
+.dx-vils .cards{--cw:calc(var(--k,1) * clamp(28px,min(8.5vw,5.4dvh),40px))!important}
 .dx-vils .dx-avw,.dx-vils .dx-bot{width:34px;height:34px}
 .dx-vils .dx-avw .dx-bot{width:32px;height:32px}
 .dx-vils .dx-bot b{font-size:16px}
@@ -1085,6 +1085,36 @@ html,body{max-width:100%;overflow-x:hidden}
 .rg .c.hl{outline-color:#fff;animation:pulseHl 1.2s infinite}
 @keyframes pulseHl{50%{box-shadow:0 0 0 3px rgba(255,255,255,.35)}}
 @media (prefers-reduced-motion:reduce){.rg .c.hl{animation:none}}
+
+/* ===== x1: mesa que se ajusta sozinha + emblema do dojo no feltro ===== */
+.dx-mesa{--k:1;isolation:isolate}
+.dx-mesa.k1{--k:.86}.dx-mesa.k2{--k:.74}.dx-mesa.k3{--k:.64}
+.dx-mesa.k2,.dx-mesa.k3{padding:4px 8px}
+.dx-mesa.k2 .dx-seat,.dx-mesa.k3 .dx-seat{gap:2px}
+.dx-mesa.k2 .dx-centro,.dx-mesa.k3 .dx-centro{gap:3px}
+.dx-mesa.k3 .dx-avw,.dx-mesa.k3 .dx-bot{width:34px;height:34px}
+.dx-mesa.k3 .dx-avw .av{width:30px!important;height:30px!important}
+.dx-mesa.k3 .dx-nm b{font-size:12px}.dx-mesa.k3 .dx-st{font-size:12px}
+.dx-mesa>*{position:relative;z-index:1}
+.dx-emb{position:absolute!important;z-index:0!important;left:50%;top:50%;width:min(58%,190px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.22}
+.dx-emb svg{width:100%;height:100%;display:block}
+.dx-mesa.k2 .dx-emb,.dx-mesa.k3 .dx-emb{width:min(46%,140px)}
+/* trio: o balão de ação do vilão fica pendurado abaixo do assento; sem aposta para reservar
+   espaço, reserva aqui, para não cair em cima das cartas do board */
+.dx-vils .dx-seat:has(.dx-fala):not(:has(.dx-aposta)){padding-bottom:24px}
+
+.dx-pot{background:rgba(8,28,18,.78);border-radius:12px}
+@media (max-width:360px){.topbar h1,.top-title{letter-spacing:0}}
+
+.dx-mesa.k4{--k:.52;padding:2px 6px}
+.dx-mesa.k4 .dx-seat{gap:0}.dx-mesa.k4 .dx-centro{gap:2px}
+.dx-mesa.k4 .dx-avw,.dx-mesa.k4 .dx-bot{width:28px;height:28px}
+.dx-mesa.k4 .dx-avw .av{width:24px!important;height:24px!important}
+.dx-mesa.k4 .dx-nm b,.dx-mesa.k4 .dx-st{font-size:11px}
+.dx-mesa.k4 .dx-emb{width:min(40%,110px)}
+/* D do dealer no canto do avatar, sem cobrir o nome */
+.dx-vils .dx-btn{right:auto;left:-6px}
+.dx-centro{padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -1108,7 +1138,7 @@ html,body{max-width:100%;overflow-x:hidden}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=e61dd3f086';
+    s.src = 'app.js?v=bbb620aad7';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
