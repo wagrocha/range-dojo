@@ -903,6 +903,90 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .med.m0{background:linear-gradient(180deg,#ffeaa8,#d7a235)}
 .med.m1{background:linear-gradient(180deg,#f2f5f8,#a6aeb6)}
 .med.m2{background:linear-gradient(180deg,#f3c38c,#ad6c33)}
+
+/* ---- baús, coleção e vitrine ---- */
+.jadebar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.jadebar b{color:#7fd8c0}
+.baucard,.bauold{display:flex;align-items:center;gap:11px;width:100%;margin-bottom:8px;padding:11px 12px;border-radius:14px;
+  border:1px solid var(--c);background:linear-gradient(100deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);text-align:left}
+.bauold{opacity:.55;border-color:var(--line)}
+.bauic{color:var(--c);display:grid;place-items:center}
+.bauic svg{width:26px;height:26px}
+.baucard b,.bauold b{display:block;font-size:14px}
+.baucard small,.bauold small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.bauab{font-weight:800;font-size:12.5px;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:4px 11px}
+.nav-n2{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:6px;border-radius:9px;background:var(--crimson);color:#fff;font-size:10.5px;font-weight:800;font-style:normal;padding:0 4px}
+.baubig svg,.bauopen svg{width:72px;height:72px;color:var(--c)}
+.abrindo .baubig{animation:tremer .5s ease-in-out infinite}
+@keyframes tremer{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.bauopen{animation:surge .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes surge{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.premios{margin-top:12px;display:grid;gap:7px}
+.premio{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--rc,var(--line));opacity:0;animation:entra .32s ease forwards}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.premio.r-comum{--rc:#9aa0a6}.premio.r-incomum{--rc:#5aa96f}.premio.r-raro{--rc:#4b8de2}
+.premio.r-epico{--rc:#8e5ad8}.premio.r-lendario{--rc:#e8c46a;box-shadow:0 0 16px rgba(232,196,106,.3)}
+.premio b{display:block;font-size:13.5px}.premio small{display:block;font-size:11px;color:var(--muted)}
+.premio .pic{width:32px;display:grid;place-items:center;color:var(--rc)}
+.premio .pic svg{width:26px;height:26px}
+.novo{font-size:10.5px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
+.repetido{font-size:10px;color:var(--muted);text-align:right;line-height:1.25}
+.repetido b{display:inline;color:#7fd8c0;font-size:11.5px}
+.colgrade{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.colit{padding:10px 6px;border-radius:13px;background:var(--panel);border:1px solid var(--r);text-align:center;position:relative}
+.colit.nao{opacity:.42;border-color:var(--line)}
+.colit.eq{box-shadow:0 0 0 1.5px var(--r) inset}
+.colit .pic{display:grid;place-items:center;height:34px;color:var(--r)}
+.colit .pic svg{width:28px;height:28px}
+.colit b{display:block;font-size:11.5px;margin-top:5px;line-height:1.2}
+.colit small{display:block;font-size:10px;color:var(--muted)}
+.colit .tagq,.colit .tagp{position:absolute;top:5px;right:5px;font-style:normal;font-size:9.5px;font-weight:800;
+  padding:2px 5px;border-radius:999px;background:var(--r);color:#14100b}
+.colit .tagp{background:transparent;border:1px solid #7fd8c0;color:#7fd8c0}
+.picbig{display:grid;place-items:center;height:70px;color:var(--r)}
+.picbig svg{width:58px;height:58px}
+.amostra{display:block;width:26px;height:26px;border-radius:50%;border:3px solid var(--c)}
+.amostra.pano{border-radius:7px;border:none;background:var(--c)}
+.versinho{width:22px;height:31px}
+.vazio{text-align:center;padding:22px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.vazio svg{width:38px;height:38px;color:var(--muted)}
+.vazio b{display:block;margin:8px 0 5px;font-size:15px}
+.vazio span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* ---- emotes na mesa do x1 ---- */
+/* ao lado do assento, nunca em cima das cartas */
+.emballao{position:absolute;right:2px;top:50%;transform:translateY(-50%);z-index:4;
+  display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:var(--panel);border:1.5px solid var(--gold);color:var(--gold);
+  box-shadow:0 4px 14px rgba(0,0,0,.5);animation:emsobe .3s cubic-bezier(.2,1.5,.4,1)}
+.emballao.meu{border-color:var(--line);color:var(--ink)}
+.emballao svg{width:30px;height:30px}
+@keyframes emsobe{from{transform:translateY(-50%) scale(.4);opacity:0}to{transform:translateY(-50%) scale(1);opacity:1}}
+.dx-seat{position:relative}
+.embandeja{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;margin-bottom:8px;
+  padding:9px;border-radius:13px;background:var(--panel);border:1px solid var(--line)}
+.embandeja button[data-a="pvpemote"]{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:var(--bg2,rgba(255,255,255,.04));border:1px solid var(--line);color:var(--gold)}
+.embandeja button[data-a="pvpemote"] svg{width:28px;height:28px}
+.embandeja .mudo{flex:1 0 100%;font-size:11.5px;color:var(--muted);padding:5px;border-radius:9px;border:1px solid var(--line)}
+.embandeja .mudo.on{color:var(--red);border-color:var(--red)}
+.dx-tempo .emb{color:var(--gold)}
+.dx-tempo .emb svg{width:16px;height:16px}
+
+/* ---- cosméticos na mesa ---- */
+.dx-mesa{background:radial-gradient(ellipse at 50% 45%,
+  color-mix(in srgb,var(--feltro,#1f6b45) 100%,transparent) 0%,
+  color-mix(in srgb,var(--feltro,#145334) 78%,#000) 45%,
+  color-mix(in srgb,var(--feltro,#0b3320) 52%,#000) 100%)}
+.pc.back.meu{background:none;padding:0;overflow:hidden}
+.pc.back.meu svg{width:100%;height:100%;display:block}
+/* moldura e cor do nick no placar */
+.av.mold{box-shadow:0 0 0 2px var(--mc),0 0 10px -2px var(--mc)}
+.nick-cor{color:var(--nc)}
+.tit-chip{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;
+  border:1px solid var(--gold);color:var(--gold);margin-left:5px;vertical-align:1px}
+.selinho{width:15px;height:15px;vertical-align:-2px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -926,7 +1010,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=467b24ad29';
+    s.src = 'app.js?v=5bfb3ed9f5';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
