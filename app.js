@@ -61,7 +61,7 @@ window.DATA={"cats":[{"id":"op","name":"Open Raise"},{"id":"pu","name":"Push / F
     <div class="kanji">道</div>
     <div class="beltrow"><span class="bl">${qs(a.title)}</span>
       <div class="grow"><b style="font-family:var(--serif);letter-spacing:.06em">${a.title}</b>
-      <div class="small muted">Nível ${a.L} · ${V(a.rest)} / ${V(a.need)} XP</div></div></div>
+      <div class="small muted">Nível ${a.L} · faltam ${V(a.need-a.rest)} XP</div></div></div>
     <div class="xpbar" style="margin-top:8px"><i style="width:${(a.rest/a.need*100).toFixed(1)}%"></i></div>
   </section>
   <div id="ofenbox">${typeof ds=="function"?ds():""}</div>
@@ -463,7 +463,7 @@ window.DATA={"cats":[{"id":"op","name":"Open Raise"},{"id":"pu","name":"Push / F
     <path class="ch-ext" d="M32 4c4 10 15 15 15 30 0 11-7 22-15 22S17 45 17 34c0-7 3-11 6-14 0 6 3 9 5 9-1-9 1-17 4-25z" fill="url(#${a?"ch-g":"ch-c"})"/>
     <path class="ch-int" d="M32 28c3 5 7 8 7 15 0 5-3 9-7 9s-7-4-7-9c0-4 2-6 3-7 0 3 1 4 2 4 0-4 1-8 2-12z" fill="${a?"#fff6c9":"#6b7178"}" opacity=".9"/>
   </svg>`}function ds(){if(!G)return`<button class="ofen ofen-novo" data-a="perfilnovo">
-    <span class="ofen-ic">${st(!1,50)}</span>
+    <span class="ofen-ic caixa">${st(!0,38)}</span>
     <span class="grow"><b class="ofen-t">Comece sua ofensiva</b><span class="ofen-d">Treine 10 mãos por dia para acender a chama.</span></span><span class="chip-go">Criar perfil</span></button>`;const a=Ia,e=Math.max(0,a.meta-a.hoje),t=tt.find(d=>d>a.dias)||null,s=new Date;s.setHours(24,0,0,0);const o=Math.max(0,Math.ceil((s-Date.now())/36e5)),i=a.feitoHoje?"ok":a.dias?"risco":"zero",n=i==="ok"?`${a.dias} dia${a.dias>1?"s":""} de ofensiva`:i==="risco"?`Sua ofensiva de ${a.dias} dia${a.dias>1?"s":""} está em risco`:"Acenda sua ofensiva hoje",r=i==="ok"?`Garantida hoje ✓${t?` · <b>${t} dias</b> = ${k.moeda} ${V(_e[t].coins)}`:""}`:i==="risco"?`Faltam <b>${e} mão${e>1?"s":""}</b> · acaba em ${o}h${a.congelando?" · "+k.floco+" congelamento vai salvar ontem":""}`:`Treine <b>${e} mão${e>1?"s":""}</b> para começar a sequência`,l=["S","T","Q","Q","S","S","D"],c=(a.semana||[]).map((d,p)=>`<span class="od${d.feito?" f":""}${d.hoje?" h":""}${d.futuro?" fu":""}"><i>${d.feito?k.chama:""}</i><small>${l[p]}</small></span>`).join("");return`<button class="ofen ofen-${i}" data-a="${i==="ok"?"ofeninfo":"start"}" data-v="treino">
     <span class="ofen-ic">${st(i!=="zero",58)}<b class="ofen-n">${a.dias}</b></span>
     <span class="grow" style="min-width:0">
