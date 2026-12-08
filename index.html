@@ -1069,6 +1069,22 @@ html,body{max-width:100%;overflow-x:hidden}
 .spots.scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:26px}
 .legend.chips{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:22px}
 @media (min-width:900px){.legend.chips{-webkit-mask-image:none;mask-image:none;padding-right:0}}
+/* range na janela: legenda em cima, dois por linha, toque destaca */
+.rgfoco .rgdica{margin-bottom:6px}
+.rgfoco .legend.chips.grade{margin-bottom:8px;-webkit-mask-image:none;mask-image:none;padding-right:0}
+.rgfoco .legend.chips .lg{padding:6px 8px;min-height:44px}
+.rgfoco .legend.chips .lt{max-width:none;white-space:normal;font-size:12px;line-height:1.2}
+.rgfoco .legend .lg.sel{box-shadow:0 0 0 2px #fff inset}
+@media (max-height:720px){
+  .rgfoco .legend.chips.grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px}
+  .rgfoco .legend.chips .lg{flex-wrap:wrap;align-content:center;gap:2px 6px;min-height:44px;padding:4px 6px}
+  .rgfoco .legend.chips .lt{display:block;flex-basis:100%;font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
+  .rgfoco .rgdica{min-height:32px;margin-bottom:4px}
+}
+/* mão do jogador: borda branca fixa, só o brilho pulsa; sem movimento se o aparelho pede */
+.rg .c.hl{outline-color:#fff;animation:pulseHl 1.2s infinite}
+@keyframes pulseHl{50%{box-shadow:0 0 0 3px rgba(255,255,255,.35)}}
+@media (prefers-reduced-motion:reduce){.rg .c.hl{animation:none}}
 </style>
 </head>
 <body>
@@ -1092,7 +1108,7 @@ html,body{max-width:100%;overflow-x:hidden}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=a8bb1af8ee';
+    s.src = 'app.js?v=e61dd3f086';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
