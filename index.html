@@ -1012,6 +1012,36 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .nav button{font-size:11.5px}
 .navliga .f{display:none}
 @media (prefers-reduced-motion:reduce){.navliga *,.navliga *::before,.navliga *::after{animation:none!important}}
+
+/* ---- telas de jogo: revisão de UI ---- */
+.btn.grn{background:linear-gradient(180deg,#26d466,#17a34a);border-color:#2fe073;color:#03140a}
+/* alvos de toque de 44px sem aumentar o desenho */
+.quiz-top .btn.sm,.help-btn{position:relative}
+.quiz-top .btn.sm::after,.help-btn::after{content:"";position:absolute;inset:-5px -4px}
+.help-btn::after{inset:-7px}
+.modal .btn.sm,.sheet .btn.sm,.mdl .btn.sm{min-height:44px;min-width:76px}
+/* pergunta no meio do cartão e valores maiores */
+body.playing #qbox.center{flex:none;margin:auto 0;gap:4px;padding:18px 14px}
+body.playing #qbox.center .stat{padding:16px 8px}
+body.playing #qbox.center .stat .v{font-size:30px}
+body.playing #qbox.center .stat .k{font-size:12px}
+body.playing #qbox.center .small.muted{font-size:14px}
+/* Monte o range: ações em grade, sem rolar de lado */
+.legend.chips.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.legend.chips.grade .lg{width:100%;max-width:none;flex-wrap:wrap;row-gap:2px}
+.legend.chips.grade .lt{white-space:normal;max-width:none;font-size:11.5px;flex-basis:100%}
+@media (min-width:900px){.legend.chips.grade{display:flex}}
+/* Treinar: tile ímpar ocupa a linha toda */
+@media (max-width:759px){.tiles>.tile:last-child:nth-child(odd){grid-column:1 / -1}}
+/* ajuda curta */
+.hdet{margin-top:12px}
+.hdet summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--gold);padding:10px 0;min-height:44px;display:flex;align-items:center}
+@media (hover:none){.hteclas{display:none}}
+.hdet summary::after{content:"▾";margin-left:8px;font-size:12px}
+.hdet[open] summary::after{content:"▴"}
+.hdet summary{list-style:none}.hdet summary::-webkit-details-marker{display:none}
+@media (max-width:380px){body.playing #qbox.center .stat .k{font-size:10.5px;letter-spacing:.03em}}
+.ic-c .i{width:14px;height:14px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -1035,7 +1065,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=50ba0edfeb';
+    s.src = 'app.js?v=cddf559afb';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
