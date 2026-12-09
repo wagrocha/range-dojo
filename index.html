@@ -1342,6 +1342,39 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 .lc-mais{background:transparent !important;box-shadow:inset 0 0 0 1px rgba(180,140,70,.35) !important;border:1px dashed rgba(180,140,70,.4) !important}
 .grid3>.btn{border-radius:2px;border:0;background:linear-gradient(180deg,#241812,#130d0a);border-top:3px solid #b5161d;
   box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907;font-family:var(--serif);letter-spacing:.02em}
+
+/* ---- Perfil: estética dojo ---- */
+.tabs{border-radius:2px !important;border:0 !important;background:linear-gradient(90deg,#1c1311,#120c0a) !important;box-shadow:inset 0 0 0 1px rgba(180,140,70,.25)}
+.tabs button{border-radius:2px !important;font-family:var(--serif);letter-spacing:.02em}
+.tabs button.on{background:#241812 !important;border:0 !important;box-shadow:inset 0 -3px 0 #b5161d,inset 0 0 0 1px #6b4a1c !important;color:var(--gold3) !important}
+.tabs+.hero-box{border-radius:2px;border:0;background:linear-gradient(165deg,#1a1210,#0b0807);box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 4px #0b0807,inset 0 0 0 5px rgba(180,140,70,.22)}
+.tabs+.hero-box .hstats b{font-family:var(--serif);color:var(--gold3)}
+.card-p.cats-acc{border-radius:2px;border:0;border-left:4px solid #b5161d;background:linear-gradient(90deg,#1c1311,#120c0a);box-shadow:inset 0 0 0 1px rgba(180,140,70,.25)}
+.tabs~div .li,.tabs~div button.li{border-radius:2px}
+.ach{border-radius:2px !important;border:0 !important;position:relative;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px),linear-gradient(180deg,#201510,#100a08);
+  box-shadow:inset 0 0 0 1px #4a3416,inset 0 0 0 3px #0d0907}
+.ach .n{font-family:var(--serif)}
+.ach.on{box-shadow:inset 0 0 0 1px #d9b46a,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(217,180,106,.4),0 0 14px -6px rgba(217,180,106,.5)}
+.ach.on:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#b5161d}
+.tabs button{font-size:12.5px !important;padding-left:7px !important;padding-right:7px !important;flex:1 0 auto;letter-spacing:0}
+/* conquista obtida: colorida, com brilho */
+.ach.on{background:radial-gradient(90% 80% at 50% 0%,hsl(var(--h) 80% 45% / .38),transparent 72%),repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 9px),linear-gradient(180deg,hsl(var(--h) 45% 16%),#100a08) !important;
+  box-shadow:inset 0 0 0 1px hsl(var(--h) 85% 62%),inset 0 0 0 3px #0d0907,inset 0 0 0 4px hsl(var(--h) 85% 62% / .45),0 0 18px -2px hsl(var(--h) 90% 55% / .75) !important;overflow:hidden}
+.ach.on:before{background:linear-gradient(90deg,transparent,hsl(var(--h) 95% 65%),transparent) !important}
+.ach.on .e{color:hsl(var(--h) 95% 70%);filter:drop-shadow(0 0 6px hsl(var(--h) 100% 60% / .9))}
+.ach.on .e svg{stroke:currentColor}
+.ach.on .n{color:#fff6dc;text-shadow:0 0 8px hsl(var(--h) 100% 60% / .8)}
+.ach.on:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:achBrilho 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes achBrilho{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.ach.on:after{animation:none;display:none}}
+/* conquista obtida: versão menos neon (tom mais suave, moldura dourada) */
+.ach.on{background:radial-gradient(90% 80% at 50% 0%,hsl(var(--h) 45% 38% / .30),transparent 72%),repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 9px),linear-gradient(180deg,hsl(var(--h) 28% 15%),#100a08) !important;
+  box-shadow:inset 0 0 0 1px #c9a24f,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(201,162,79,.3),0 0 12px -4px hsl(var(--h) 55% 50% / .5) !important}
+.ach.on:before{background:linear-gradient(90deg,transparent,hsl(var(--h) 60% 62%),transparent) !important}
+.ach.on .e{color:hsl(var(--h) 62% 70%);filter:drop-shadow(0 0 3px hsl(var(--h) 60% 55% / .5))}
+.ach.on .n{color:#f4ead2;text-shadow:none}
+.ach.on:after{background:linear-gradient(100deg,transparent,rgba(255,240,200,.12),transparent)}
 </style>
 </head>
 <body>
@@ -1365,7 +1398,7 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=2edef45e02';
+    s.src = 'app.js?v=5ca4c4cd67';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
