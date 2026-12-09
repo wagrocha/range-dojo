@@ -1431,6 +1431,17 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 @media (max-height:700px){.lj-card{padding:20px 6px 6px}.lj-art{width:40px;height:40px}.lj-art svg{width:32px;height:32px}.lj-card b{min-height:26px;font-size:12px}}
 .lj-art.big{width:120px;height:110px;margin:0}.lj-art.big svg{width:120px;height:120px}
 .baubig svg,.bauopen svg{width:104px;height:104px}
+/* arte da loja no estilo dos baús: ilustração colorida, sem currentColor */
+.emed{display:grid;place-items:center;width:var(--m,46px);height:var(--m,46px);border-radius:50%;color:#f4e6c4;
+  background:radial-gradient(circle at 50% 38%,#3a2a22,#150d0a);box-shadow:0 0 0 2px var(--r),0 0 0 4px #1c1510,0 3px 6px 3px rgba(0,0,0,.5),inset 0 0 8px rgba(0,0,0,.6)}
+.emed svg{width:58%;height:58%}
+.lj-art{width:84px;height:84px;--m:64px}.lj-art svg{width:84px;height:84px}
+.lj-art .emed svg{width:58%;height:58%}
+.lj-art .amostra,.lj-art .versinho{transform:scale(1.8)}
+.picbig{height:92px;--m:70px}.picbig svg{width:88px;height:88px}.picbig .emed svg{width:58%;height:58%}
+.pic{--m:34px}.premio .pic svg,.colit .pic svg{width:34px;height:34px}.pic .emed svg{width:58%;height:58%}
+.colit .pic{height:44px}
+@media (max-height:700px){.lj-art{width:68px;height:68px;--m:54px}.lj-art svg{width:68px;height:68px}}
 </style>
 </head>
 <body>
@@ -1454,7 +1465,7 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=5f747a9065';
+    s.src = 'app.js?v=03c6f085a3';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
