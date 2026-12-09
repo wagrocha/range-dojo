@@ -1326,6 +1326,22 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 .gm-grid.hm .gm[data-v=daily]:after,.gm-grid.hm .gm[data-v=treino]:after,.gm-grid.hm .gm[data-v=sprint]:after,.gm-grid.hm .gm[data-v=post]:after,.gm-grid.hm .gm[data-v=review]:after{display:block;position:absolute;left:auto;right:6px;top:8px;bottom:auto;width:auto;height:auto;background:none;opacity:.5;font:700 22px/1 serif;color:#b5161d;writing-mode:vertical-rl}
 .gm-grid.hm .gm[data-v=daily]:after{content:"今日"}.gm-grid.hm .gm[data-v=treino]:after{content:"練習"}.gm-grid.hm .gm[data-v=sprint]:after{content:"速攻"}.gm-grid.hm .gm[data-v=post]:after{content:"後半"}.gm-grid.hm .gm[data-v=review]:after{content:"復習"}
 @media (max-height:700px){.gm-grid.hm .gm[data-v]:after{font-size:14px;right:3px;top:4px}}
+
+/* ---- Liga: estética dojo (laca, filete vermelho, moldura dourada dupla) ---- */
+.perfilbar{border-radius:2px;border:0;border-left:4px solid #b5161d;background:linear-gradient(90deg,#1c1311,#120c0a);box-shadow:inset 0 0 0 1px rgba(180,140,70,.25)}
+.perfilbar b{font-family:var(--serif);letter-spacing:.03em}
+.perfilbar+.tiles .tile{border-radius:2px;border:0;border-top:3px solid #b5161d;position:relative;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px),linear-gradient(180deg,#241812,#130d0a);
+  box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(180,140,70,.2)}
+.perfilbar+.tiles .tile .t{font-family:var(--serif);letter-spacing:.02em}
+.perfilbar+.tiles .x1-tile:after,.perfilbar+.tiles .tile[data-a=rodada]:after{position:absolute;right:8px;top:8px;font:700 20px/1 serif;color:#b5161d;opacity:.5;writing-mode:vertical-rl}
+.perfilbar+.tiles .x1-tile:after{content:"決闘"}.perfilbar+.tiles .tile[data-a=rodada]:after{content:"週"}
+.lcard{border-radius:2px;border:0;background:linear-gradient(180deg,#241812,#0f0a08);box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(180,140,70,.2)}
+.lcard.top{box-shadow:inset 0 0 0 1px #d9b46a,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(217,180,106,.45),0 0 18px -6px rgba(217,180,106,.55)}
+.lcard .lc-n{font-family:var(--serif)}
+.lc-mais{background:transparent !important;box-shadow:inset 0 0 0 1px rgba(180,140,70,.35) !important;border:1px dashed rgba(180,140,70,.4) !important}
+.grid3>.btn{border-radius:2px;border:0;background:linear-gradient(180deg,#241812,#130d0a);border-top:3px solid #b5161d;
+  box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907;font-family:var(--serif);letter-spacing:.02em}
 </style>
 </head>
 <body>
