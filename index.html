@@ -1181,6 +1181,71 @@ html,body{max-width:100%;overflow-x:hidden}
 .ic-btn svg{width:100%;height:100%;display:block;overflow:visible}
 .grid3>.btn{display:flex;align-items:center;justify-content:center}
 @media (max-width:380px){.ic-btn{width:24px;height:24px;margin-right:2px}}
+
+/* ---- Ranking épico: estandartes do dojo, tabuletas por patente, cartão fixo ---- */
+.rk-top{display:flex;align-items:center;gap:8px;min-height:48px;margin:0 0 4px}
+.rk-sel2{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--gold3);font:700 17px/1 var(--serif,Georgia,serif);flex:1;text-align:left;justify-content:flex-start}
+.rk-sel2 svg:first-child{width:22px;height:22px;color:var(--gold)}
+.rk-sel2 b{font-weight:700}
+.rk-f{display:flex;gap:6px}
+.rk-f button{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #3a3026;background:none;color:#a89a84;font-size:12.5px}
+.rk-f button.on{background:var(--gold);border-color:var(--gold);color:#1d1408;font-weight:700}
+.rk-vara{height:2px;background:linear-gradient(90deg,transparent,var(--gold2),var(--gold),var(--gold2),transparent)}
+.rk-podio,.rk-lista{list-style:none;margin:0;padding:0}
+.rk-podio{display:flex;align-items:flex-start;justify-content:center;gap:8px;padding:0 0 10px}
+.rk-es{position:relative;text-align:center;padding:30px 4px 26px;flex:0 0 31%;max-width:118px;min-height:168px;
+  clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--t2) 16%,#211b15),#120f0c 70%);border-top:2px solid var(--t2);
+  box-shadow:inset 0 0 0 1px rgba(241,211,140,.22);animation:rkSobe .26s cubic-bezier(.2,.8,.2,1) both}
+.rk-es.p1{flex-basis:34%;max-width:128px;min-height:194px;padding-top:34px}
+.rk-es.p2,.rk-es.p3{margin-top:14px}
+.rk-es.p2{animation-delay:0s}.rk-es.p1{animation-delay:.04s}.rk-es.p3{animation-delay:.08s}
+.rk-es.eu{box-shadow:inset 0 0 0 1px var(--gold)}
+.rk-es .rk-nm{display:block;font-size:13.5px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
+.rk-es .rk-vl{display:block;font:700 18px/1.2 var(--serif,Georgia,serif);color:var(--gold3);position:relative}
+.rk-es .rk-un{display:inline-grid;width:16px;height:16px;color:var(--t2);position:relative}
+.rk-es .rk-un .i,.rk-un svg{width:16px;height:16px}
+.rk-avw{position:relative;display:inline-block;border-radius:50%;padding:3px;background:conic-gradient(var(--t1),var(--t2),var(--t3),var(--t1))}
+.rk-avw .av{border-color:transparent;display:grid}
+.rk-hk{position:absolute;left:50%;top:-1px;transform:translateX(-50%);min-width:26px;height:26px;display:grid;place-items:center;background:var(--t2);color:#1d1408;font:700 14px var(--serif,Georgia,serif);border-radius:0 0 4px 4px;z-index:2}
+.rk-enso{position:absolute;left:50%;top:10px;width:86px;height:86px;transform:translateX(-50%);opacity:.5}
+.rk-brilho{position:absolute;left:-20px;right:-20px;top:-8px;height:120px;background:radial-gradient(60% 60% at 50% 0,rgba(255,214,120,.38),transparent);animation:rkBrilho 4s ease-in-out infinite}
+.rk-es.vago{opacity:.55;border-top-style:dashed}.rk-int{display:block;font:700 26px var(--serif,Georgia,serif);color:#6b5d48;margin-top:26px}
+.rk-l{display:flex;align-items:center;gap:9px;min-height:50px;margin:0 0 5px;padding:0 12px 0 14px;border-radius:4px;position:relative;
+  background:linear-gradient(180deg,#1a1511,#13100d);border-top:1px solid rgba(241,211,140,.1);animation:rkFade .18s ease-out both;animation-delay:var(--d,0s)}
+.rk-l:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--t2);clip-path:polygon(0 0,100% 0,60% 100%,0 100%)}
+.rk-l.eu{border:1px solid var(--gold);background:linear-gradient(180deg,#221b12,#15110d)}
+.rk-ps{width:24px;text-align:center;font:700 15px var(--serif,Georgia,serif);color:var(--t1)}
+.rk-selo{flex:none}
+.rk-l .rk-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rk-l .rk-vl{font-weight:800;font-variant-numeric:tabular-nums}
+.rk-l .rk-un{width:16px;height:16px;color:var(--t2);display:inline-grid}
+.rkm{position:fixed;left:0;right:0;margin:0 auto;width:min(calc(100% - 24px),520px);bottom:calc(var(--nav-h) + var(--safe-b) + 8px);z-index:20;
+  padding:10px 12px;background:#15110d;border-top:3px solid var(--gold);border-radius:6px;
+  box-shadow:0 0 0 1px rgba(214,171,82,.28),0 12px 26px -10px rgba(214,171,82,.45)}
+.rkm-l1{display:flex;align-items:center;gap:10px}
+.rkm-n{font:700 22px var(--serif,Georgia,serif);color:var(--gold3);min-width:44px}
+.rkm-pat{display:block;font:600 10px var(--serif,Georgia,serif);letter-spacing:.2em;text-transform:uppercase;color:var(--t2)}
+.rkm .rk-vl{font-size:18px}.rkm .rk-un{color:var(--t2);display:inline-grid}.rkm .rk-un svg{width:16px;height:16px}
+.rkm-bar{height:5px;background:#2a231c;border-radius:2px 6px 3px 5px;margin:8px 0 6px;overflow:hidden}
+.rkm-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t3),var(--t2),var(--t1));animation:rkBarra .5s ease-out both;transform-origin:left}
+.rkm-l2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.rkm .btn.sm{min-height:44px}
+.rk-skl{background:#1a1612;border-radius:6px;position:relative;overflow:hidden}
+.rk-skl:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:rkLuz 1.2s linear infinite}
+.rk-l.rk-skl{height:50px;margin-bottom:5px}.rk-es.rk-skl{clip-path:none;box-shadow:none;border:0;animation:none}
+main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 150px)}
+@keyframes rkSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rkFade{from{opacity:0}to{opacity:1}}
+@keyframes rkBrilho{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rkBarra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rkLuz{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (max-width:370px){.rk-es{padding-top:28px;min-height:150px}.rk-es.p1{min-height:176px}.rk-enso{width:70px;height:70px}}
+@media (prefers-reduced-motion:reduce){.rk-es,.rk-l,.rkm-bar i,.rk-brilho{animation:none}.rk-skl:after{animation:none}}
+.rk-avw .av{background:#1c1713 !important;border-color:transparent !important}
+.rkm{bottom:calc(var(--nav-h) + var(--safe-b) + 38px)}
+main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
+.rk-podio{margin-bottom:-4px}
 </style>
 </head>
 <body>
@@ -1204,7 +1269,7 @@ html,body{max-width:100%;overflow-x:hidden}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=2ba4f942a4';
+    s.src = 'app.js?v=237092e867';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
