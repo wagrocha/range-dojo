@@ -1459,6 +1459,55 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 .rk-duo button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:none;color:var(--muted);font:700 14px var(--serif);letter-spacing:.04em}
 .rk-duo button svg{width:18px;height:18px}
 .rk-duo button.on{color:var(--gold3);background:linear-gradient(180deg,#2a1b12,#140d0a);box-shadow:inset 0 0 0 1px #c9a24f,inset 0 -3px 0 #b5161d}
+
+/* ===== mesa do x1 no estilo dojo: oval em pé, trilho de madeira, tudo cabe sem rolagem ===== */
+.dx-mesa{border:8px solid transparent;border-radius:46% / 15%;padding:8px 10px;
+  background:radial-gradient(ellipse 70% 55% at 50% 48%,color-mix(in srgb,var(--feltro,#1f6b45) 100%,#fff 8%),color-mix(in srgb,var(--feltro,#145334) 82%,#000) 55%,color-mix(in srgb,var(--feltro,#0b3320) 50%,#000) 100%) padding-box,
+    linear-gradient(180deg,#5a3a22,#2a180d 55%,#1a0f08) border-box;
+  box-shadow:inset 0 0 0 1px #1c1510,inset 0 0 0 3px rgba(214,171,82,.7),inset 0 0 0 5px #1c1510,inset 0 0 0 6px rgba(214,171,82,.28),inset 0 0 46px rgba(0,0,0,.55),0 0 0 1px #b5161d,0 14px 30px rgba(0,0,0,.6)}
+.dx-info{border-radius:12px;padding:4px 12px 4px 4px;background:linear-gradient(180deg,#2a1a12,#140c08);border:1px solid #1c1510;
+  box-shadow:inset 0 2px 0 #b5161d,inset 0 0 0 1px rgba(214,171,82,.4),0 4px 10px rgba(0,0,0,.5)}
+.dx-seat.vez .dx-info{box-shadow:inset 0 2px 0 #b5161d,0 0 0 1.5px var(--gold),0 0 16px rgba(214,171,82,.45)}
+.dx-nm b{font-family:var(--serif);letter-spacing:.02em}.dx-st{font-variant-numeric:tabular-nums}
+.dx .pc:not(.back):not(.slot){background:linear-gradient(180deg,#fbf6ea,#ece2cb);box-shadow:0 0 0 1px #1c1510,0 6px 12px -6px rgba(0,0,0,.8)}
+.dx .pc.back:not(.meu){background:linear-gradient(160deg,#9c1b17,#5e0d0b);border:0;
+  box-shadow:0 0 0 1px #1c1510,inset 0 0 0 2px #1c1510,inset 0 0 0 3px #d6ab52,inset 0 0 0 5px #5e0d0b,inset 0 0 0 6px rgba(214,171,82,.55)}
+.dx .pc.slot{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(214,171,82,.25)}
+.ficha{background:radial-gradient(circle,#b5161d 0 34%,#f3ead4 35% 43%,#b5161d 44%);border:1.5px dashed #f3ead4}
+.dx-pot{background:linear-gradient(180deg,#2a1a12,#140c08);box-shadow:inset 0 0 0 1px rgba(214,171,82,.5);font-family:var(--serif);border-radius:8px}
+/* cartão de tempo (esquerda) e emotes (direita): botões redondos nos cantos de baixo da mesa */
+.dx-cor{position:absolute;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;color:var(--gold3);
+  background:radial-gradient(circle at 50% 35%,#3a2a22,#150d0a);box-shadow:0 0 0 2px #c9a24f,0 0 0 4px #1c1510,0 4px 10px rgba(0,0,0,.6)}
+.dx-cor.tempo{left:10px}.dx-cor.emote{right:10px}
+.dx-cor svg{width:22px;height:22px}
+.dx-cor.tempo b{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;border-radius:9px;background:#b5161d;color:#fff;font:800 11px/18px var(--font);text-align:center;box-shadow:0 0 0 1.5px #1c1510}
+.dx-cor.oculto{visibility:hidden}
+/* a bandeja de emotes abre por cima da mesa: não empurra nada */
+.embandeja{position:absolute;left:10px;right:10px;bottom:64px;z-index:6;margin:0;flex-wrap:nowrap;gap:6px;padding:8px;border-radius:12px;
+  background:linear-gradient(180deg,#2a1a12,#140c08);border:1px solid #1c1510;box-shadow:inset 0 2px 0 #b5161d,inset 0 0 0 1px rgba(214,171,82,.45),0 10px 24px rgba(0,0,0,.6);animation:bjIn .16s ease-out}
+.embandeja button[data-a="pvpemote"]{width:52px;height:52px;background:none;border:0;padding:0;border-radius:50%}
+.embandeja button[data-a="pvpemote"] svg{width:52px;height:52px}
+.embandeja .mudo{flex:1 0 auto;font-size:11px;min-height:44px;padding:0 8px}
+@keyframes bjIn{from{opacity:0;transform:translateY(8px)}}
+/* emote enviado: medalhão ao lado do assento */
+.emballao{width:60px;height:60px;border:0;background:none;box-shadow:none;border-radius:0;animation:emsobe .3s cubic-bezier(.2,1.5,.4,1),emSome .3s ease-in 3.6s forwards}
+.emballao svg{width:60px;height:60px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+@keyframes emSome{to{opacity:0;transform:translateY(-50%) scale(.9)}}
+.emed{display:grid;place-items:center;width:var(--m,46px);height:var(--m,46px);border-radius:50%;color:#f4e6c4;background:radial-gradient(circle at 50% 38%,#3a2a22,#150d0a);box-shadow:0 0 0 2px #9aa0a6,0 0 0 4px #1c1510}
+.emed svg{width:58%;height:58%}
+@media (prefers-reduced-motion:reduce){.emballao,.embandeja,.dx-avw.pensa::before{animation:none!important}}
+.dx-acoes{gap:6px}
+.dx-tams>button,.dx-step button{min-height:44px;padding:0}
+.dx-tams,.dx-linha{height:44px}
+.dx-step button{width:44px}
+@media (max-height:700px){.dx-tams,.dx-linha{height:42px}.dx-tams>button,.dx-step button{min-height:42px}.dx-bts{height:48px}}
+.dx-board .pc{--cw:calc(var(--k,1) * clamp(36px,min(13.5vw,8.4dvh),64px))}
+.dx-seat.eu .cards{--cw:calc(var(--k,1) * clamp(46px,min(17vw,10.5dvh),80px))}
+.embandeja{flex-wrap:wrap;justify-content:center}.embandeja .mudo{flex:1 0 100%}
+/* o seu assento: cartas em cima, nome e fichas embaixo; a aposta fica entre o pote e as cartas */
+.dx-seat.eu{flex-direction:column}
+.dx-seat.eu .dx-aposta{order:-1;margin-bottom:6px}
+.dx-seat.eu .dx-info{margin-top:0}
 </style>
 </head>
 <body>
@@ -1482,7 +1531,7 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=8cdd941f53';
+    s.src = 'app.js?v=60ce803f7d';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
