@@ -1447,6 +1447,14 @@ main:has(.rkm,.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170p
 .rkm-mini{position:fixed;right:12px;bottom:calc(var(--nav-h) + var(--safe-b) + 38px);z-index:20;min-height:44px;padding:0 16px;border-radius:2px;border:0;font:700 14px var(--serif);color:var(--gold3);
   background:linear-gradient(180deg,#241812,#100a08);box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907,0 4px 12px rgba(0,0,0,.5)}
 main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
+.pres-pop{position:fixed;left:0;right:0;margin:0 auto;width:min(calc(100% - 20px),480px);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;display:flex;align-items:center;gap:10px;padding:10px 6px 10px 12px;
+  border-radius:2px;border-left:4px solid #b5161d;color:var(--text);background:linear-gradient(90deg,#2a1812,#140d0a);
+  box-shadow:inset 0 0 0 1px #c9a24f,inset 0 0 0 3px #0d0907,0 10px 26px rgba(0,0,0,.6),0 0 18px -4px rgba(214,171,82,.6);animation:presEntra .45s cubic-bezier(.2,1.2,.3,1) both}
+.pres-pop .emb-art{width:44px;height:44px;flex:none;animation:embBalanca .6s ease-in-out 3 alternate}
+.pres-pop b{display:block;font:700 14px var(--serif);color:#f4ead2}.pres-pop small{display:block;font-size:11.5px;color:var(--muted)}
+.pres-pop .btn{min-height:44px;border-radius:2px}.pres-x{width:36px;min-height:44px;border:0;background:none;color:var(--t2,#b9a98a);font:400 24px/1 var(--font)}
+@keyframes presEntra{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pres-pop,.pres-pop .emb-art{animation:none}}
 </style>
 </head>
 <body>
@@ -1470,7 +1478,7 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=b43660aff6';
+    s.src = 'app.js?v=52e9ef22e5';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
