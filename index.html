@@ -1175,6 +1175,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .ganho-tag span{display:inline-flex;align-items:center;gap:4px}
 @keyframes ganho{0%{opacity:0;transform:translate(-50%,6px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
 @media (prefers-reduced-motion:reduce){.ganho-tag{animation:none;opacity:1}}
+
+/* ícones ilustrados coloridos nos botões da Liga */
+.ic-c{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;vertical-align:middle;margin-right:5px}
+.ic-c svg{width:100%;height:100%;display:block;overflow:visible}
+.grid3>.btn{display:flex;align-items:center;justify-content:center}
+@media (max-width:380px){.ic-c{width:24px;height:24px;margin-right:2px}}
 </style>
 </head>
 <body>
@@ -1198,7 +1204,7 @@ html,body{max-width:100%;overflow-x:hidden}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=bd3a54bb79';
+    s.src = 'app.js?v=caebdd6323';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
