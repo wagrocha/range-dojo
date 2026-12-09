@@ -1723,6 +1723,24 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 .ll-nomes .ll-cor i{width:17px;height:17px}.ll-nomes .ll-cor svg{width:15px;height:15px}
 
 @media (max-height:700px){.ll-hero{height:104px}.ll-hero svg{width:98px;height:98px}.ll-t{font-size:22px}}
+/* "?" de ajuda: toque de 44px, desenho pequeno */
+.aj-bt{display:inline-grid;place-items:center;width:44px;height:44px;margin:-11px -10px;padding:0;border:0;background:none;color:var(--gold3);vertical-align:middle;flex:none}
+.aj-bt svg{width:18px;height:18px;opacity:.85}
+.aj-bt:active svg{opacity:1}
+.aj-bt.mini svg{width:15px;height:15px}
+.aj-bt.mini{width:38px;height:38px;margin:-9px -8px}
+.aj-bt.canto{margin-left:-12px}
+.aj-linha{display:flex;align-items:center;gap:2px;margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
+.aj-linha .aj-bt{color:var(--gold3)}
+.aj-cab{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--gold3)}
+.aj-cab svg{width:22px;height:22px;flex:none}
+.aj-cab b{font:700 19px var(--serif);color:#f4ead2}
+.aj-txt{font-size:13.5px;line-height:1.55;color:#cbbfa9;max-height:62vh;overflow:auto}
+.aj-txt p{margin:0 0 8px}
+.aj-txt b{color:#f4ead2}
+.aj-txt ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.aj-txt li::marker{color:#b5161d}
+.lj-links .link svg{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -1746,7 +1764,7 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=aec58cf64f';
+    s.src = 'app.js?v=780089f407';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
