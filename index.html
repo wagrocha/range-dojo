@@ -1455,6 +1455,10 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 .pres-pop .btn{min-height:44px;border-radius:2px}.pres-x{width:36px;min-height:44px;border:0;background:none;color:var(--t2,#b9a98a);font:400 24px/1 var(--font)}
 @keyframes presEntra{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pres-pop,.pres-pop .emb-art{animation:none}}
+.rk-duo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2px 0 10px;border-radius:2px;background:#0f0a08;box-shadow:inset 0 0 0 1px #4a3416}
+.rk-duo button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:none;color:var(--muted);font:700 14px var(--serif);letter-spacing:.04em}
+.rk-duo button svg{width:18px;height:18px}
+.rk-duo button.on{color:var(--gold3);background:linear-gradient(180deg,#2a1b12,#140d0a);box-shadow:inset 0 0 0 1px #c9a24f,inset 0 -3px 0 #b5161d}
 </style>
 </head>
 <body>
@@ -1478,7 +1482,7 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=52e9ef22e5';
+    s.src = 'app.js?v=8cdd941f53';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
