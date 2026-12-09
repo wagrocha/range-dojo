@@ -925,7 +925,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
 .premio{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:var(--panel);
   border:1px solid var(--rc,var(--line));opacity:0;animation:entra .32s ease forwards}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.premio.r-comum{--rc:#9aa0a6}.premio.r-incomum{--rc:#5aa96f}.premio.r-raro{--rc:#4b8de2}
+.premio.r-comum{--rc:#9aa0a6}.premio.r-incomum{--rc:#3f9e8f}.premio.r-raro{--rc:#5b6bd6}
 .premio.r-epico{--rc:#8e5ad8}.premio.r-lendario{--rc:#e8c46a;box-shadow:0 0 16px rgba(232,196,106,.3)}
 .premio b{display:block;font-size:13.5px}.premio small{display:block;font-size:11px;color:var(--muted)}
 .premio .pic{width:32px;display:grid;place-items:center;color:var(--rc)}
@@ -1388,6 +1388,47 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 .lj-it:not(.ok) .lj-ic{opacity:.6}
 .lj-it .btn{border-radius:2px}
 .lj-it .falta{color:#d9a54a}
+
+/* ---- Loja em abas, presentes e embrulho ---- */
+.saldo>div{padding:8px 6px}.saldo b{font-size:15px}
+.lj-links{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 4px;gap:8px}
+.link{background:none;border:0;color:var(--gold3);font-size:12.5px;min-height:44px;padding:0 4px;display:inline-flex;align-items:center;gap:5px;text-decoration:underline;text-underline-offset:3px}
+.link svg{width:15px;height:15px}
+.lj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lj-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:22px 8px 9px;text-align:center;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 9px),linear-gradient(180deg,#241812,#100a08);
+  box-shadow:inset 0 0 0 1px #4a3416,inset 0 0 0 3px #0d0907}
+.lj-card.tem{opacity:.85}
+.lj-rar{position:absolute;left:0;right:0;top:0;height:16px;background:var(--r);color:#0d0907;font:800 9.5px/16px var(--font);letter-spacing:.08em;text-transform:uppercase}
+.lj-art{display:grid;place-items:center;width:52px;height:52px;margin:2px 0 2px;color:var(--gold3)}
+.lj-art svg{width:40px;height:40px}.lj-art.big{width:72px;height:72px}.lj-art.big svg{width:56px;height:56px}
+.lj-card b{font:700 13px/1.15 var(--serif);color:#f4ead2;min-height:30px;display:flex;align-items:center}
+.lj-card small{font-size:10.5px;color:var(--muted)}
+.lj-card .btn,.lj-bau .btn{width:100%;min-height:44px;border-radius:2px;margin-top:4px}
+.lj-pres{background:transparent !important;border:1px solid #c9a24f !important;color:var(--gold3) !important}
+.lj-pres:disabled{opacity:.4}
+.lj-pres svg{width:16px;height:16px;margin-right:4px}
+.lj-tem{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;width:100%;margin-top:4px;color:var(--gold3);font-size:12.5px;font-weight:700}
+.lj-tem svg{width:16px;height:16px}
+.lj-bau{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px;padding:18px 14px 12px;text-align:center;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 9px),linear-gradient(180deg,#241812,#100a08);
+  box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(180,140,70,.2);border-top:3px solid #7aa05a}
+.lj-bau b{font:700 16px var(--serif);color:#f4ead2}.lj-bau small{font-size:12px;color:var(--muted);max-width:280px}
+.lj-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.pm-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 10px;margin-bottom:6px;text-align:left;border-radius:2px;border:0;color:var(--text);
+  background:linear-gradient(90deg,#1c1311,#120c0a);box-shadow:inset 0 0 0 1px rgba(180,140,70,.3);border-left:4px solid #6b4a1c}
+.pm-row:disabled{opacity:.5}.pm-row b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm-row small{color:var(--muted);font-size:11px}
+.pm-row:not(:disabled):active{border-left-color:#b5161d}
+#pmlista{max-height:46vh;overflow:auto}
+.embrulho{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:10px 12px;text-align:left;border-radius:2px;border:0;color:var(--text);
+  background:linear-gradient(90deg,#241410,#120c0a);box-shadow:inset 0 0 0 1px #c9a24f,inset 0 0 0 3px #0d0907,0 0 16px -6px rgba(214,171,82,.6);border-left:4px solid #b5161d}
+.embrulho b{font:700 14.5px var(--serif);color:#f4ead2}
+.emb-art{width:44px;height:44px;flex:none}.emb-abrindo .emb-art{width:84px;height:84px;animation:embBalanca .5s ease-in-out infinite alternate}
+@keyframes embBalanca{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.emb-msg{margin:10px 0 0;padding:9px 12px;border-left:3px solid #b5161d;background:rgba(0,0,0,.25);font:italic 14px var(--serif);color:#e9dcc0}
+.emb-msg small{display:block;font:11px var(--font);color:var(--muted);margin-top:3px}
+@media (prefers-reduced-motion:reduce){.emb-abrindo .emb-art{animation:none}}
+@media (max-height:700px){.lj-card{padding:20px 6px 6px}.lj-art{width:40px;height:40px}.lj-art svg{width:32px;height:32px}.lj-card b{min-height:26px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -1411,7 +1452,7 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=fbbcae8738';
+    s.src = 'app.js?v=24eded72cb';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
