@@ -1375,6 +1375,19 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 .ach.on .e{color:hsl(var(--h) 62% 70%);filter:drop-shadow(0 0 3px hsl(var(--h) 60% 55% / .5))}
 .ach.on .n{color:#f4ead2;text-shadow:none}
 .ach.on:after{background:linear-gradient(100deg,transparent,rgba(255,240,200,.12),transparent)}
+
+/* ---- Loja: estética dojo ---- */
+.saldo>div{border-radius:2px;border:0;border-top:3px solid #b5161d;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px),linear-gradient(180deg,#241812,#130d0a);box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(180,140,70,.2)}
+.saldo>div:first-child b{color:var(--gold3)}
+.saldo~.note{border-radius:2px;border:0;border-left:4px solid #b5161d;background:linear-gradient(90deg,#1c1311,#120c0a);box-shadow:inset 0 0 0 1px rgba(180,140,70,.25)}
+.lj-it{border-radius:2px;border:0;border-left:4px solid #6b4a1c;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 9px),linear-gradient(90deg,#241812,#130d0a);box-shadow:inset 0 0 0 1px #4a3416,inset 0 0 0 3px #0d0907;padding:10px 12px}
+.lj-it.ok{border-left-color:#b5161d;box-shadow:inset 0 0 0 1px #c9a24f,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(201,162,79,.3),0 0 14px -6px rgba(214,171,82,.5)}
+.lj-it b{font-family:var(--serif);letter-spacing:.02em}
+.lj-it .lj-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:0}
+.lj-it .lj-ic svg{width:44px;height:44px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+.lj-it:not(.ok) .lj-ic{opacity:.6}
+.lj-it .btn{border-radius:2px}
+.lj-it .falta{color:#d9a54a}
 </style>
 </head>
 <body>
@@ -1398,7 +1411,7 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=5ca4c4cd67';
+    s.src = 'app.js?v=fbbcae8738';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
