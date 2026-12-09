@@ -911,7 +911,7 @@ main{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 30px)}
   border:1px solid var(--c);background:linear-gradient(100deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);text-align:left}
 .bauold{opacity:.55;border-color:var(--line)}
 .bauic{color:var(--c);display:grid;place-items:center}
-.bauic svg{width:26px;height:26px}
+.bauic svg{width:34px;height:34px}
 .baucard b,.bauold b{display:block;font-size:14px}
 .baucard small,.bauold small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
 .bauab{font-weight:800;font-size:12.5px;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:4px 11px}
@@ -1429,6 +1429,8 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 .emb-msg small{display:block;font:11px var(--font);color:var(--muted);margin-top:3px}
 @media (prefers-reduced-motion:reduce){.emb-abrindo .emb-art{animation:none}}
 @media (max-height:700px){.lj-card{padding:20px 6px 6px}.lj-art{width:40px;height:40px}.lj-art svg{width:32px;height:32px}.lj-card b{min-height:26px;font-size:12px}}
+.lj-art.big{width:120px;height:110px;margin:0}.lj-art.big svg{width:120px;height:120px}
+.baubig svg,.bauopen svg{width:104px;height:104px}
 </style>
 </head>
 <body>
@@ -1452,7 +1454,7 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=24eded72cb';
+    s.src = 'app.js?v=5f747a9065';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
