@@ -1268,9 +1268,9 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 8px}
 .gm{position:relative;display:block;text-align:center;padding:10px 4px 8px;border:0;color:var(--ivory,#ece5d6);cursor:pointer;
   clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
-  background:radial-gradient(80% 66% at 50% 32%,hsl(var(--h) 70% 34% / .72),transparent 76%),
+  background:radial-gradient(80% 66% at 50% 32%,hsl(var(--h) 60% 30% / .20),transparent 76%),
     radial-gradient(circle at 50% 120%,transparent 0 11px,rgba(214,171,82,.06) 11px 12px,transparent 12px 20px) 0 0/22px 12px,
-    linear-gradient(180deg,hsl(var(--h) 45% 15%),#0e0b08);
+    linear-gradient(180deg,hsl(var(--h) 22% 9%),#0a0807);
   box-shadow:inset 0 0 0 1px #8a6420,inset 0 0 0 3px #0f0c09,inset 0 0 0 4px rgba(241,211,140,.28);
   animation:rkFade .2s ease-out both;transition:transform .08s}
 .gm:active{transform:scale(.98)}
@@ -1291,6 +1291,41 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 }
 @media (prefers-reduced-motion:reduce){.gm,.pd-bar i{animation:none}}
 @media (max-height:700px){.gm-grid.pos{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.gm-grid.pos .gm b{font-size:10.5px;min-height:24px}.gm-grid.pos .gm .ar{width:40px;height:40px}.gm-grid.pos .gm-enso{width:50px;height:50px}.gm-grid.pos .gm small{font-size:10px}}
+
+/* ---- Início: mesma linguagem do Treinar ---- */
+.hb-epic{border-radius:6px;border:0;box-shadow:inset 0 0 0 1px #8a6420,inset 0 0 0 3px #0f0c09,inset 0 0 0 4px rgba(241,211,140,.28);padding:14px 16px 12px}
+.ofen{border-radius:6px;border:0;border-top:3px solid var(--gold);background:#15110d;box-shadow:0 0 0 1px rgba(214,171,82,.28),0 10px 22px -12px rgba(214,171,82,.45)}
+.ofen-ok,.ofen-risco{border:0;border-top:3px solid var(--gold)}
+.ofen-risco{border-top-color:#ff6a4a}
+.mode.principal{border-radius:6px;border:0;background:linear-gradient(180deg,hsl(215 40% 15%),#0e0b08);
+  box-shadow:inset 0 0 0 1px #8a6420,inset 0 0 0 3px #0f0c09,inset 0 0 0 4px rgba(241,211,140,.28),0 0 18px -6px rgba(214,171,82,.5)}
+.mode.principal .t{font-family:var(--serif);letter-spacing:.03em}
+.gm-grid.hm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gm-grid.hm .gm{padding:12px 4px 10px}
+@media (max-height:700px){.gm-grid.hm{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.gm-grid.hm .gm b{font-size:10.5px;min-height:24px}.gm-grid.hm .gm .ar{width:40px;height:40px}.gm-grid.hm .gm-enso{width:50px;height:50px}.gm-grid.hm .gm small{display:none}.hb-epic .bl{flex-basis:100px}}
+
+/* ---- Início: variante dojo (aprovada) ---- */
+
+.hb-epic{background:linear-gradient(165deg,#1a1210,#0b0807) !important;box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 4px #0b0807,inset 0 0 0 5px rgba(180,140,70,.22) !important;border-radius:2px !important}
+.hb-epic .kanji{font-size:46px !important;right:14px !important;top:12px !important;color:rgba(181,22,29,.3) !important}
+.ofen{border-radius:2px !important;border-top:0 !important;border-left:4px solid #b5161d !important;background:linear-gradient(90deg,#1c1311,#120c0a) !important;box-shadow:inset 0 0 0 1px rgba(180,140,70,.25) !important}
+.mode.principal{border-radius:2px !important;background:linear-gradient(90deg,#1c1311,#120c0a) !important;border-left:4px solid #b5161d !important;box-shadow:inset 0 0 0 1px rgba(180,140,70,.25) !important;position:relative}
+.mode.principal:after{content:"試";position:absolute;right:8px;top:-7px;width:26px;height:26px;display:grid;place-items:center;background:#b5161d;color:#f3e6c8;font:700 18px serif;border-radius:3px;opacity:.9;transform:rotate(6deg);z-index:2}
+.mode.principal .go{background:linear-gradient(180deg,#d9b46a,#a97d2c) !important}
+.mode.principal .ic{filter:saturate(.7)}
+.gm-grid.hm .gm{clip-path:none !important;border-radius:2px;background:
+  linear-gradient(180deg,rgba(255,255,255,.03),transparent 30%),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px),
+  linear-gradient(180deg,#241812,#130d0a) !important;
+  box-shadow:inset 0 0 0 1px #6b4a1c,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(180,140,70,.2) !important}
+.gm-grid.hm .gm:before{width:100% !important;height:3px !important;background:#b5161d !important;opacity:.85}
+.gm-grid.hm .gm:after{display:none}
+.gm-grid.hm .gm .ar{filter:saturate(.8) drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.gm-grid.hm .gm-enso{opacity:.28}
+.gm-grid.hm .gm.hoje{box-shadow:inset 0 0 0 1px #d9b46a,inset 0 0 0 3px #0d0907,inset 0 0 0 4px rgba(217,180,106,.45),0 0 16px -6px rgba(217,180,106,.5) !important}
+.gm-grid.hm .gm[data-v=daily]:after,.gm-grid.hm .gm[data-v=treino]:after,.gm-grid.hm .gm[data-v=sprint]:after,.gm-grid.hm .gm[data-v=post]:after,.gm-grid.hm .gm[data-v=review]:after{display:block;position:absolute;left:auto;right:6px;top:8px;bottom:auto;width:auto;height:auto;background:none;opacity:.5;font:700 22px/1 serif;color:#b5161d;writing-mode:vertical-rl}
+.gm-grid.hm .gm[data-v=daily]:after{content:"今日"}.gm-grid.hm .gm[data-v=treino]:after{content:"練習"}.gm-grid.hm .gm[data-v=sprint]:after{content:"速攻"}.gm-grid.hm .gm[data-v=post]:after{content:"後半"}.gm-grid.hm .gm[data-v=review]:after{content:"復習"}
+@media (max-height:700px){.gm-grid.hm .gm[data-v]:after{font-size:14px;right:3px;top:4px}}
 </style>
 </head>
 <body>
@@ -1314,7 +1349,7 @@ main:has(.rkm){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 170px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=137c2b0515';
+    s.src = 'app.js?v=2edef45e02';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
