@@ -1115,6 +1115,66 @@ html,body{max-width:100%;overflow-x:hidden}
 /* D do dealer no canto do avatar, sem cobrir o nome */
 .dx-vils .dx-btn{right:auto;left:-6px}
 .dx-centro{padding-bottom:6px}
+
+/* ---- patentes da liga ---- */
+.lc-pt{font:800 11px/1 var(--f-t,inherit);letter-spacing:.12em;text-transform:uppercase;color:#d6ab52;margin-top:2px}
+.lc-pt.p1{color:#cfd8e3}.lc-pt.p2{color:#f0cf7e}.lc-pt.p3{color:#8fd3e0}.lc-pt.p4{color:#5ad1ff}.lc-pt.p5{color:#e07ad9}.lc-pt.p6{color:#ff9a3c}
+.lh-pat{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0;min-height:44px;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;width:100%}
+.lh-pat b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#d6ab52;flex:none}
+.lh-pat.p1 b{color:#cfd8e3}.lh-pat.p2 b{color:#f0cf7e}.lh-pat.p3 b{color:#8fd3e0}.lh-pat.p4 b{color:#5ad1ff}.lh-pat.p5 b{color:#e07ad9}.lh-pat.p6 b{color:#ff9a3c}
+.lh-pat i{flex:1;min-width:30px;height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.lh-pat u{display:block;height:100%;background:linear-gradient(90deg,#8a6420,#f0cf7e);border-radius:4px}
+.lh-pat span{font-size:11px;color:var(--muted);white-space:nowrap}
+@media (max-width:360px){.lh-pat span{display:none}}
+.pt-lista{display:grid;gap:6px}
+.pt-lin{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.05);min-height:44px}
+.pt-lin .small{margin-left:auto}.pt-lin.on{outline:2px solid #d6ab52;background:rgba(214,171,82,.12)}.pt-lin.off{opacity:.55}
+.pt-b{flex:none;width:34px;height:34px;display:grid;place-items:center}
+/* brasão por patente */
+.brasao.pat2,.brasao.pat3{filter:drop-shadow(0 0 5px rgba(240,207,126,.5))}
+.brasao.pat4{filter:drop-shadow(0 0 7px rgba(90,209,255,.65))}
+.brasao.pat5{filter:drop-shadow(0 0 8px rgba(214,90,209,.7))}
+.brasao.pat6{filter:drop-shadow(0 0 10px rgba(255,154,60,.85));animation:brPulso 2.4s ease-in-out infinite}
+.br-chama{transform-origin:50% 100%;animation:brChama 1.1s ease-in-out infinite alternate}
+.br-estr{animation:brPisca 1.8s ease-in-out infinite}
+@keyframes brPulso{50%{filter:drop-shadow(0 0 16px rgba(255,200,80,1))}}
+@keyframes brChama{from{transform:scale(1,.9)}to{transform:scale(1.08,1.12)}}
+@keyframes brPisca{50%{opacity:.15}}
+/* cena de subida */
+.modal-bg.ep-bg .modal{background:radial-gradient(ellipse at 50% 30%,#2a1c10,#0d0906 75%);border:1px solid rgba(214,171,82,.45);overflow:hidden}
+.epico{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 0;isolation:isolate;min-height:330px}
+.ep-b{position:relative;z-index:2;margin-top:18px;animation:epForja 1s cubic-bezier(.2,1.4,.4,1) both}
+.ep-raios{position:absolute;left:50%;top:104px;width:340px;height:340px;margin:-170px 0 0 -170px;z-index:0;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,var(--p2) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:epGira 18s linear infinite}
+.e0 .ep-raios,.e1 .ep-raios{opacity:.25}.e5 .ep-raios,.e6 .ep-raios{opacity:.8;animation-duration:10s}
+.ep-onda{position:absolute;left:50%;top:104px;width:60px;height:60px;margin:-30px 0 0 -30px;border:3px solid var(--p1);border-radius:50%;z-index:1;opacity:0;animation:epOnda 1.8s ease-out .5s 2}
+.ep-onda.b{animation-delay:.9s;border-color:var(--p2)}
+.ep-fa{position:absolute;left:50%;top:104px;width:0;height:0;z-index:3}
+.ep-fa i{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2px;border-radius:50%;background:var(--p1);box-shadow:0 0 8px var(--p2);opacity:0;animation:epFaisca var(--t) ease-out var(--w) infinite}
+.ep-tag{position:relative;z-index:2;margin-top:6px;font:700 11px/1 inherit;letter-spacing:.22em;color:var(--p2);opacity:0;animation:epSobe .6s ease-out .7s both}
+.ep-nome{position:relative;z-index:2;margin-top:6px;font:900 34px/1.05 Cinzel,Georgia,serif;letter-spacing:.08em;background:linear-gradient(180deg,var(--p1),var(--p2) 60%,var(--p3));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:epSobe .7s ease-out .9s both}
+.e6 .ep-nome,.e5 .ep-nome{font-size:40px;text-shadow:0 0 22px var(--p2)}
+.ep-liga{position:relative;z-index:2;margin-top:2px;font-weight:700;opacity:0;animation:epSobe .6s ease-out 1.1s both}
+.ep-f{position:relative;z-index:2;margin-top:4px;font-size:13px;color:var(--muted);opacity:0;animation:epSobe .6s ease-out 1.3s both}
+@keyframes epForja{from{transform:scale(.2) rotate(-12deg);opacity:0;filter:brightness(4)}60%{filter:brightness(2)}to{transform:none;opacity:1;filter:none}}
+@keyframes epGira{to{transform:rotate(360deg)}}
+@keyframes epOnda{from{transform:scale(.5);opacity:.9}to{transform:scale(5);opacity:0}}
+@keyframes epSobe{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes epFaisca{0%{transform:rotate(var(--a)) translateX(20px) scale(1);opacity:0}15%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ep-raios,.ep-onda,.ep-fa i,.br-chama,.br-estr,.brasao.pat6{animation:none}.ep-b,.ep-tag,.ep-nome,.ep-liga,.ep-f{animation:none;opacity:1}.ep-fa,.ep-onda{display:none}}
+
+/* ---- Ranking ---- */
+.rk-sel{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(214,171,82,.4);background:rgba(255,255,255,.05);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.rk-sel b{font-size:17px}
+.rk-seta{flex:none;width:22px;height:22px;display:grid;place-items:center;color:#d6ab52;font-size:18px}
+.rk-meu{margin-top:8px;border-top:1px dashed rgba(214,171,82,.45);padding-top:8px}
+
+.carteira{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
+.carteira>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ganho-tag{position:fixed;left:50%;top:calc(var(--safe-t,0px) + 58px);transform:translateX(-50%);z-index:40;display:flex;gap:12px;padding:5px 14px;border-radius:14px;background:rgba(20,14,8,.92);border:1px solid rgba(214,171,82,.5);font:800 13px/1.2 inherit;color:#f0cf7e;pointer-events:none;animation:ganho 1.1s ease-out both}
+.ganho-tag span{display:inline-flex;align-items:center;gap:4px}
+@keyframes ganho{0%{opacity:0;transform:translate(-50%,6px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media (prefers-reduced-motion:reduce){.ganho-tag{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -1138,7 +1198,7 @@ html,body{max-width:100%;overflow-x:hidden}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=bbb620aad7';
+    s.src = 'app.js?v=bd3a54bb79';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
