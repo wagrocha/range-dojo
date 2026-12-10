@@ -1,14 +1,14 @@
 {
-  "name": "Dojo Range — Treinador de Poker",
-  "short_name": "Dojo Range",
+  "name": "Range Poker Legends — Treinador de Poker",
+  "short_name": "Poker Legends",
   "description": "Treino de decisões de torneio de poker, mão a mão, em formato de jogo.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0908",
-  "theme_color": "#0a0908",
+  "background_color": "#04080d",
+  "theme_color": "#04080d",
   "icons": [
     {
       "src": "icons/icon-192.png",

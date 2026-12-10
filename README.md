@@ -1,4 +1,4 @@
-# Dojo Range
+# Range Poker Legends
 
 Treinador de poker em formato de jogo.
 
