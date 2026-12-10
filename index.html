@@ -2160,6 +2160,10 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 .es-lista,.es-lista li{border-color:rgba(127,143,151,.18)}
 .es-lista .n{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0;background:#15303f;font-family:var(--cond)}
 @media (max-height:700px){.es-sl{min-height:130px}.es-art,.es-art svg{width:76px;height:84px}.es-d-art{width:104px;height:116px}.es-d-art svg{width:104px;max-height:116px}}
+
+/* aviso de x1 online bloqueado por abandono */
+.bloq-x1{display:flex;flex-direction:column;gap:3px;margin:10px 0;padding:10px 12px;border:1px solid var(--crimson);border-left-width:3px;background:var(--panel2);box-shadow:inset 0 0 0 999px rgba(176,97,46,.1);font-size:13px}
+.bloq-x1 b{color:var(--gold3);font-size:14px}.bloq-x1 span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2269,7 +2273,7 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=d66049ead8';
+    s.src = 'app.js?v=ea24b8ec91';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
