@@ -2175,6 +2175,101 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 /* convocação do desafio entre ligas */
 .dv-chk{min-width:104px}
 .dv-chk.on{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+
+/* ===== pós-flop: gabarito (variante C) e letras maiores ===== */
+/* Mockup do gabarito (só captura). Usa os tokens Hextech já existentes. */
+/* barras da mão: colunas fixas para os números alinharem */
+.hbars{position:relative;display:grid;gap:6px;margin-top:10px;--chip:104px;--pc:44px;--tk:20px}
+.hb{display:grid;grid-template-columns:var(--chip) 1fr var(--pc) var(--tk);align-items:center;gap:8px;min-height:30px;padding:0 4px;border-radius:8px;opacity:.62}
+.hb.ok{opacity:1}
+.hb.me{box-shadow:0 0 0 1px rgba(232,200,115,.55) inset;background:rgba(200,155,60,.06)}
+.hb .act{min-width:0;width:100%;font-size:12.5px}
+.hbar{height:10px;border-radius:99px;background:var(--panel3);overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:99px}
+.hb b{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.hb .tick{color:var(--green);display:flex}.hb .tick svg{width:18px;height:18px;stroke-width:2.6}
+/* marca dos 25% sobre a área das barras */
+.m25{position:absolute;top:-4px;bottom:-2px;pointer-events:none;left:calc(4px + var(--chip) + 8px + (100% - 8px - var(--chip) - var(--pc) - var(--tk) - 24px) * .25);border-left:1.5px dashed rgba(232,200,115,.75)}
+.m25 span{position:absolute;top:-15px;left:-12px;font-size:11px;font-weight:800;color:var(--gold3)}
+.rule{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;font-size:14px;line-height:1.35;color:#cfd8e3}
+.rule svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--gold3);stroke-width:2.4}
+.rule b{color:var(--ivory)}
+/* bloco do range */
+.gb-sub{margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 6px;font-size:13.5px;color:#cfd8e3}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lgd b{color:var(--ivory);font-variant-numeric:tabular-nums}
+.lgd.sm{margin:6px 0 0;font-size:13px}
+.mx{display:grid;grid-template-columns:repeat(13,1fr);gap:1.5px;width:100%;max-width:var(--mxw,100%);aspect-ratio:1;margin:0 auto;padding:2px;background:#03070b;border:1px solid var(--line);border-radius:8px}
+.mc{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;background:#10202b;border-radius:2px;overflow:hidden;min-width:0}
+.mc i{position:absolute;left:0;right:0;bottom:0}
+.mc span{position:relative;z-index:1;padding:1px 0 0 1.5px;font-size:clamp(7.5px,2.25vw,11px);font-weight:800;letter-spacing:-.04em;color:#fff;text-shadow:0 0 2px #000,0 1px 1px #000;line-height:1}
+.mc.out{background:#0a141c}.mc.out span{color:#3d5260;text-shadow:none}
+.mc.me{outline:2px solid #fff;outline-offset:-1px;z-index:2}
+.mc.pk{outline:2px solid var(--gold3);outline-offset:-1px;z-index:3;box-shadow:0 0 0 3px rgba(232,200,115,.35)}
+.mc.me.pk{outline-color:#fff;box-shadow:0 0 0 3px rgba(232,200,115,.7)}
+.mx-key{display:flex;gap:14px;justify-content:center;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.mx-key i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.k-hero{outline:2px solid #fff;outline-offset:-2px}.k-sel{outline:2px solid var(--gold3);outline-offset:-2px}.k-out{background:#0a141c;border:1px solid var(--line2)}
+.ci{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(8,18,27,.9);border:1px solid rgba(200,155,60,.35)}
+.ci-h{display:flex;align-items:baseline;gap:8px;font-size:13px}.ci-h b{font-size:16px;color:var(--ivory)}
+.ci-bar{display:flex;height:10px;margin-top:6px;border-radius:99px;overflow:hidden;background:var(--panel3)}
+.ci-bar i{display:block;height:100%}
+.ci-n{margin-top:6px;font-size:13px;line-height:1.35;color:#cfd8e3}
+/* botões */
+#fb .nx{margin-top:10px;min-height:48px}
+.rgopen{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:46px;font-size:14.5px;border-color:rgba(200,155,60,.45)!important;color:var(--gold3)}
+.rgopen svg{width:18px;height:18px}
+/* variante C: folha do range */
+.gm-t{font-family:var(--serif);font-size:19px;color:var(--ivory)}
+.modal .mx{--mxw:min(100%, calc(92dvh - 330px))}
+
+.ci-n b{color:var(--ivory)}
+
+/* PROPOSTA de tamanhos (mockup, injetado só na captura; app/style.css não foi alterado)
+   Piso: 14px para texto de leitura, 12-13px para rótulos secundários. */
+
+/* texto do spot: hoje 15 -> 14.5 (jogo) -> 13.5 (altura<700) -> 13 (altura<720, .spot .scn) */
+body.playing .scn, body.playing .spot .scn{font-size:15.5px;line-height:1.4}
+@media (max-height:720px){ body.playing .scn, body.playing .spot .scn{font-size:14.5px;line-height:1.35} }
+
+/* pergunta */
+body.playing .q-ask{font-size:16px}
+
+/* detalhe sob o chip da resposta: hoje 12.5 -> 11.5 (altura<700) -> 11 (largura<380) */
+.ans .det, body.playing .ans .det{font-size:13px;line-height:1.25}
+@media (max-width:380px), (max-height:700px){ .ans .det, body.playing .ans .det{font-size:12.5px} }
+
+/* chips de ação (FOLD, PAGAR, APOSTA 33%...): hoje 11.5 */
+.act{font-size:12.5px}
+.lg .act{font-size:12px}
+
+/* pílulas do topo e do spot (1/10, acertos, Stack, Pote): hoje 12 */
+.pill{font-size:13px}
+/* "Pós-flop" já está no título da tela: no celular a pílula repetida empurra o "?" para outra linha */
+@media (max-width:400px){ body.playing .spot .pill.pp{display:none} }
+
+/* gabarito (folha inferior): frases e rótulos hoje em .small = 12 */
+body.playing #fb .small{font-size:14px;line-height:1.4}
+.freqs .fq{font-size:13.5px}
+.freqs .fq b{font-size:13.5px}
+.rg-leg{font-size:13px}
+.tip{font-size:14px}
+
+/* Pot Odds: rótulos POTE/APOSTA hoje 11 -> 10.5; "3/4 pote" 12 */
+body.playing #qbox.center .stat .k, .stat .k{font-size:12.5px}
+.stat .small{font-size:13px}
+
+/* Equity / Showdown: JOGADOR A/B e a barra de equity hoje 12 */
+body.playing .spot .small{font-size:13px}
+.eqbar{font-size:13.5px}
+
+/* Monte o range: instrução 12, legenda 11.5, nomes das mãos 8.5 */
+.legend.chips.grade .lt{font-size:13px}
+.rg .c{font-size:clamp(8px,2.6vw,12.5px)}
+/* Monte o range: instrução acima da legenda */
+body.playing .rg + .small.muted, .fitgrid + .small.muted, #view .small.muted[style*="margin:8px 0 6px"]{font-size:14px}
+
 </style>
 </head>
 <body>
@@ -2284,7 +2379,7 @@ main:has(.rkm-mini){padding-bottom:calc(var(--nav-h) + var(--safe-b) + 90px)}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=f560a58cff';
+    s.src = 'app.js?v=42702d7786';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
