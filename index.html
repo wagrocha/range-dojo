@@ -2270,6 +2270,80 @@ body.playing .spot .small{font-size:13px}
 /* Monte o range: instrução acima da legenda */
 body.playing .rg + .small.muted, .fitgrid + .small.muted, #view .small.muted[style*="margin:8px 0 6px"]{font-size:14px}
 
+
+/* durante o jogo, no celular, o selo de nível mostra só o brasão e o NV: o título da tela ganha espaço */
+@media (max-width:430px){ body.playing .chip-xp .xv{display:none} body.playing .chip-xp{gap:6px;padding:4px 8px 4px 5px} }
+.pill.g svg{width:15px;height:15px;stroke-width:2.6;vertical-align:-2px;margin-right:2px;color:var(--green)}
+@media (max-width:430px){ body.playing .topbar #top-title{letter-spacing:.6px} body.playing .chip-xp .cb{display:none} }
+
+/* ---------- Treinar: abas Pré-flop / Pós-flop ---------- */
+/* Mockup: abas Pré-flop / Pós-flop dentro da tela Treinar.
+   Só tokens que já existem: --gold, --gold3, --ivory, --jade, --muted, --line*, --panel*, --serif, --cond, --c. */
+
+/* ---------- abas ---------- */
+.ab-tabs{--bd:rgba(200,155,60,.45);display:grid;grid-template-columns:1fr 1fr;margin-top:10px;border-bottom:1px solid var(--bd)}
+.ab-t{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 8px;
+  font:700 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#948a7a;background:none;border:0}
+.ab-t svg{width:19px;height:19px;flex:none;opacity:.8}
+.ab-t.on{color:var(--gold3);background:linear-gradient(180deg,transparent,rgba(200,155,60,.10))}
+.ab-t.on svg{opacity:1;filter:drop-shadow(0 0 6px rgba(200,155,60,.45))}
+/* barra dourada de 3 px sob a aba ativa, com o losango da marca no meio */
+.ab-t.on:after{content:"";position:absolute;left:14%;right:14%;bottom:-2px;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold3) 50%,var(--gold) 82%,transparent)}
+.ab-t.on:before{content:"";position:absolute;left:50%;bottom:-5px;width:7px;height:7px;margin-left:-3.5px;background:var(--gold3);transform:rotate(45deg);z-index:1}
+.ab-t:active{transform:translateY(1px)}
+.ab-t:focus-visible{outline:2px solid var(--gold3);outline-offset:-3px}
+@media (prefers-reduced-motion:no-preference){ #ab-p{animation:ab-in .16s ease-out} }
+@keyframes ab-in{from{opacity:.4}to{opacity:1}}
+
+/* estante logo abaixo das abas */
+.ab-est{margin-top:10px}
+
+/* ---------- grade: 4 colunas x 2 linhas nas duas abas ---------- */
+.ab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.ab-c{padding:10px 2px 7px}
+.ab-c .ar{width:48px;height:48px}
+.ab-c b{font-size:12px;line-height:1.12;min-height:27px;display:flex;align-items:center;justify-content:center;padding:0 2px}
+.ab-c.largo{grid-column:span 2}
+.ab-c small{font-size:11px}
+
+/* em breve: ícone apagado, borda tracejada, selo no lugar do recorde */
+.ab-c.breve{--bd:rgba(120,160,180,.22);border-style:dashed}
+.ab-c.breve .ar{filter:grayscale(.75) brightness(.7) drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.ab-c.breve b{color:#a99f8d}
+.ab-c.breve:before{opacity:.35}
+.ab-breve{display:inline-block;font:700 10.5px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--jade);border:1px solid rgba(63,201,192,.45);padding:2px 5px 1px}
+
+/* destaque (Desafio do dia / Rodada da semana) com 2 colunas: ícone ao lado do título */
+.ab-c.largo{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;padding:8px 10px}
+.ab-c.largo .ar{margin:0;flex:none}
+.ab-c.largo b{display:block;min-height:0;font-size:14px;text-wrap:balance}
+.ab-c.largo small{margin-top:3px}
+.ab-c.largo .ab-tx{display:block}
+
+/* folha "Sua mesa no pós-flop" */
+.ab-lb{margin:14px 0 6px;font:700 12px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ab-seg button{min-height:44px}
+
+/* ---------- 390x844 e parecidas ---------- */
+@media (min-height:701px){
+  .ab-grid{gap:9px;margin-top:12px}
+  .ab-c{padding:12px 2px 9px}
+  .ab-c .ar{width:60px;height:60px;margin-bottom:4px}
+  .ab-c.largo .ar{width:56px;height:56px}
+  }
+/* ---------- 360x640 e telas baixas ---------- */
+@media (max-height:700px){
+  .ab-tabs{margin-top:6px}
+  .ab-t{min-height:44px;font-size:13px}
+  .ab-est{margin-top:6px}
+  .ab-grid{gap:5px;margin-top:6px}
+  .ab-c{padding:6px 2px 4px}
+  .ab-c .ar{width:34px;height:34px;margin-bottom:2px}
+  .ab-c b{font-size:11px;min-height:25px}
+  .ab-c small{font-size:10px;line-height:12px}
+  .ab-breve{font-size:10px;padding:1px 4px 0}
+  .ab-c.largo b{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -2379,7 +2453,7 @@ body.playing .rg + .small.muted, .fitgrid + .small.muted, #view .small.muted[sty
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=42702d7786';
+    s.src = 'app.js?v=4405b4c01e';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
