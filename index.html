@@ -2344,6 +2344,108 @@ body.playing .rg + .small.muted, .fitgrid + .small.muted, #view .small.muted[sty
   .ab-breve{font-size:10px;padding:1px 4px 0}
   .ab-c.largo b{font-size:13px}
 }
+
+/* ---------- Outs 2 e 4 e Combinatória ---------- */
+/* ===== Novos jogos: Outs 2 e 4 + Combinatória (PROPOSTA, só para captura) =====
+   Usa só tokens que já existem: --gold #c89b3c, --gold3, --ivory (creme),
+   --jade, --panel*, --line*, --serif, --cond. Nenhuma cor de ação nova. */
+
+/* ---- spot comum aos dois jogos ---- */
+body.playing #qbox.nj{justify-content:space-evenly;gap:6px;text-align:center}
+.nj-top{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nj-sec{display:flex;flex-direction:column;align-items:center;gap:5px}
+.nj-lb{font:700 13px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nj-board .cards{--cw:clamp(38px,min(12.4vw,7.4dvh),54px);gap:6px}
+.nj-hand .cards{--cw:clamp(44px,min(15vw,8.6dvh),62px)}
+/* turn e river ainda por vir: slot tracejado com o nome da rua */
+.nj-board .pc.empty{border-color:rgba(200,155,60,.35)}
+.nj-board .pc.empty .st{font:700 12px/1 var(--cond);letter-spacing:.08em;color:rgba(232,200,115,.55)}
+/* linha que diz o que conta como out (o critério, não a resposta) */
+.nj-goal{display:block;margin:0 auto;max-width:330px;font-size:14px;line-height:1.4;color:#cfd8e3;text-wrap:balance}
+.nj-goal svg{display:inline-block;width:17px;height:17px;margin-right:6px;vertical-align:-3px;color:var(--gold3)}
+.nj-goal b{color:var(--ivory)}
+/* número de outs dado na fase 2 */
+.nj-given{display:inline-flex;align-items:baseline;gap:6px;margin:0 auto;padding:6px 14px;border:1px solid rgba(200,155,60,.5);background:rgba(200,155,60,.08);font-size:14px;color:var(--ivory);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.nj-given b{font:700 22px/1 var(--serif);color:var(--gold3)}
+.nj-ask{margin:2px 0 0;font-size:16px;font-weight:800;line-height:1.3;color:var(--text)}
+.nj-ask em{font-style:normal;color:var(--gold3)}
+
+/* respostas numéricas: grandes, centradas, algarismos alinhados */
+.ans.num{align-items:center;justify-content:center;text-align:center;font:800 22px/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:.01em;min-height:58px}
+@media (max-height:700px){ body.playing .ans.num{min-height:50px;font-size:20px} }
+.ans.num.ok,.ans.num.bad{opacity:1}
+
+/* ---- folha do gabarito ---- */
+.vd{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;font-size:15.5px;font-weight:800;line-height:1.3}
+.vd svg{flex:none;width:19px;height:19px;stroke-width:2.6;align-self:center;margin-right:-1px}
+.vd.ok{color:var(--green)} .vd.bad{color:#ff6b6b}
+.vd span{color:var(--muted);font-size:14px;font-weight:700}
+.nj-why{margin-top:6px;font-size:14px;line-height:1.4;color:#cfd8e3}
+.nj-why b{color:var(--ivory)}
+.gb-t{display:block;margin-top:12px;font:700 13px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--gold3)}
+
+/* baralho 4 x 13: uma linha por naipe, outs acesos */
+.dk{display:grid;gap:3px;margin-top:7px}
+.dk-r{display:grid;grid-template-columns:20px repeat(13,minmax(0,1fr)) 24px;gap:2px;align-items:center}
+@media (max-height:700px){ .dk-c{height:23px} .dk{gap:2px} .gb-t{margin-top:9px} .ot-cmp{gap:5px;margin-top:6px} body.playing #fb .rule{margin-top:6px} }
+.dk-s{font-size:16px;line-height:1;text-align:center}
+.dk-c{display:grid;place-items:center;height:26px;border-radius:4px;font:800 12.5px/1 var(--font);letter-spacing:-.03em;color:#3a5361;background:#0b1821}
+.dk-c.o{background:linear-gradient(180deg,#fdfdfd,#e6eaee);box-shadow:0 0 0 2px var(--gold3)}
+.dk-c:not(.o){color:#4a6472!important}
+.dk-c.x{background:transparent;border:1.5px dashed #3c5b6b;color:#7d95a2!important}
+.dk-n{font:700 14px/1 var(--serif);color:var(--gold3);text-align:right}
+.dk-n.z{color:#3a5361}
+.s-s{color:#e8eef5}.s-h{color:#ff5a66}.s-d{color:#5b9bff}.s-c{color:#34c46a}
+.dk-c.o.s-s{color:#111}.dk-c.o.s-h{color:#d11a2a}.dk-c.o.s-d{color:#1d5fd6}.dk-c.o.s-c{color:#138a3a}
+.nj-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13px;color:var(--muted)}
+.nj-key i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-2px;border-radius:3px}
+.k-o{background:#f0f0f0;box-shadow:0 0 0 2px var(--gold3)}
+.k-x{border:1.5px dashed #3c5b6b}
+.k-n{background:#0b1821;border:1px solid var(--line)}
+
+/* regra x chance exata: duas barras na mesma escala de 0 a 100% */
+.ot-cmp{display:grid;gap:7px;margin-top:8px}
+.ot-row{display:grid;grid-template-columns:96px 1fr 58px;align-items:center;gap:8px;font-size:14px}
+.ot-row .l{color:#cfd8e3;line-height:1.15}
+.ot-row .l small{display:block;font-size:13px;color:var(--muted)}
+.ot-bar{height:12px;background:var(--panel3);overflow:hidden}
+.ot-bar i{display:block;height:100%}
+.ot-row b{text-align:right;font:700 18px/1 var(--serif);font-variant-numeric:tabular-nums}
+.ot-row.r i{background:linear-gradient(90deg,#94702c,#e8c873)} .ot-row.r b{color:var(--gold3)}
+.ot-row.e i{background:linear-gradient(90deg,#1f7a74,#3fc9c0)} .ot-row.e b{color:var(--jade)}
+
+/* ---- combinatória ---- */
+.cb-tg{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cb-tg b{font:700 44px/1 var(--serif);letter-spacing:.04em;color:var(--gold3);text-shadow:0 2px 14px rgba(200,155,60,.35)}
+.cb-tg small{font-size:14px;color:var(--muted)}
+@media (max-height:700px){ .cb-tg b{font-size:38px} }
+.nj-lvl{font:700 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--gold3)}
+.nj-steps{display:flex;gap:4px;justify-content:center;margin-top:5px}
+.nj-steps i{width:22px;height:4px;background:var(--panel3)}
+.nj-steps i.on{background:var(--gold)}
+
+/* grade de naipes: linhas = 1a carta, colunas = 2a carta */
+.cb-g{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.cb-h{display:grid;place-items:center;height:22px;font:800 14px/1 var(--font)}
+.cb-c{position:relative;display:grid;place-items:center;height:36px;border-radius:6px;font:800 14px/1 var(--font);letter-spacing:-.01em;background:#0b1821;color:#3a5361;overflow:hidden}
+.cb-c.on{background:rgba(200,155,60,.12);box-shadow:0 0 0 1.5px var(--gold) inset;color:var(--ivory)}
+.cb-c.blk{background:transparent;border:1.5px dashed #3c5b6b;color:#6f8794}
+.cb-c.blk:after{content:"";position:absolute;left:10%;right:10%;top:50%;height:1.5px;background:#6f8794;transform:rotate(-12deg)}
+.cb-c.off{background:#081119;color:#2c4350}
+.cb-c .s-s,.cb-c .s-h,.cb-c .s-d,.cb-c .s-c{font-size:inherit}
+.cb-c.blk span,.cb-c.off span{color:inherit!important}
+.k-on{background:rgba(200,155,60,.12);box-shadow:0 0 0 1.5px var(--gold) inset}
+.k-blk{border:1.5px dashed #3c5b6b}
+.k-off{background:#081119;border:1px solid var(--line)}
+.cb-sum{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:9px;font-size:15px;color:#cfd8e3}
+.cb-sum b{font:700 24px/1 var(--serif);color:var(--gold3)}
+
+/* botão da fase 2 / próxima dentro da folha */
+#fb .nx{margin-top:10px;min-height:48px}
+
+/* ---- aba Treinar: seção de matemática com 6 cartões (2 linhas de 3, mesmo cartão de hoje) ---- */
+/* variante B (sem o Monte o range): pré-flop numa linha de 4 */
+.tmB-grid.nj-pre4 .tm-c b{font-size:11.5px;min-height:27px;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -2453,7 +2555,7 @@ body.playing .rg + .small.muted, .fitgrid + .small.muted, #view .small.muted[sty
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=4405b4c01e';
+    s.src = 'app.js?v=e2e9a6c27f';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
