@@ -2714,23 +2714,24 @@ body.playing #qbox.nj.ic{gap:4px}
 .v3-tela-liga .embrulho,.v3-tela-liga .aviso-des{margin:0}
 .v3-pt button:focus-visible,.v3-lam:focus-visible,.v3-ef:focus-visible,.v3-ai:focus-visible,.v3-go:focus-visible,.v3-chip:focus-visible{outline:2px solid var(--gold3);outline-offset:2px}
 @media (min-width:760px){.v3{max-width:620px;margin:0 auto}}
-/* Treinar em tela baixa (até 700 px): Categorias sobe para a barra de atalhos e o título da seção sai */
-.v3-ai-cat{display:none!important}
-.v3-cnt{position:absolute;right:-8px;bottom:-4px;font:700 11px var(--cond);font-style:normal;letter-spacing:.04em;color:#0b1820;background:var(--gold3);padding:0 3px;line-height:14px}
-.v3-ai .v3-obj{position:relative}
+/* Categorias: botão de ajuste (ícone quadrado), separado dos jogos, ao lado de "Treinos de range" */
+.v3-cfg{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--gold3);background:#0a161d;
+  box-shadow:inset 0 0 0 1px rgba(200,155,60,.55);border-radius:8px}
+.v3-cfg svg{width:22px;height:22px}
+.v3-cfg-n{position:absolute;right:-6px;top:-6px;min-width:22px;padding:0 3px;font:700 11px/16px var(--cond);font-style:normal;letter-spacing:.02em;
+  color:#0b1820;background:var(--gold3);border-radius:8px;box-shadow:0 0 0 2px var(--bg)}
+.v3-cfg:focus-visible{outline:2px solid var(--gold3);outline-offset:2px}
 @media (max-height:700px){
-  .v3-tela-train[data-aba="pre"] .v3-at{grid-template-columns:1.25fr 1fr 1fr 1fr;gap:4px}
-  .v3-tela-train[data-aba="pre"] .v3-ai-cat{display:flex!important}
-  .v3-tela-train[data-aba="pre"] .v3-duelo small{display:none}
-  .v3-tela-train[data-aba="pre"] .v3-ai b{font-size:11.5px}
-  .v3-tela-train .v3-cab{display:none}
+  .v3-tela-train[data-aba="pre"] .v3-cab{margin:-2px 0 -4px}
+  .v3-tela-train[data-aba="pre"] .v3-hero{margin-top:6px}
+  .v3-tela-train[data-aba="pre"]{gap:6px}
+  .v3-tela-train[data-aba="pre"] .v3-grade{gap:6px}
+  .v3-tela-train[data-aba="pre"] .v3-lam{min-height:44px}
 }
-.v3-cnt{top:-3px;bottom:auto;right:-14px}
-@media (max-height:700px){
-  .v3-tela-train[data-aba="pre"] .v3-duelo{gap:4px;padding:3px 4px}
-  .v3-tela-train[data-aba="pre"] .v3-duelo b{white-space:nowrap}
-  .v3-tela-train[data-aba="pre"] .v3-emb.mini{width:30px;height:33px}
-}
+
+/* Ranges é estudo só do pré-flop: some na aba Pós-flop */
+.v3-tela-train[data-aba="pos"] .v3-rg{display:none}
+.v3-tela-train[data-aba="pos"] .v3-at{grid-template-columns:1.5fr 1fr}
 </style>
 </head>
 <body>
@@ -2840,7 +2841,7 @@ body.playing #qbox.nj.ic{gap:4px}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=2e6889707c';
+    s.src = 'app.js?v=7a36c1d4b6';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
