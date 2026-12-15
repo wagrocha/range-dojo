@@ -2446,6 +2446,94 @@ body.playing #qbox.nj{justify-content:space-evenly;gap:6px;text-align:center}
 /* ---- aba Treinar: seção de matemática com 6 cartões (2 linhas de 3, mesmo cartão de hoje) ---- */
 /* variante B (sem o Monte o range): pré-flop numa linha de 4 */
 .tmB-grid.nj-pre4 .tm-c b{font-size:11.5px;min-height:27px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- SPR e Bolha e ICM ---------- */
+/* ===== SPR + Bolha e ICM (PROPOSTA, só para captura) =====
+   Em cima do CSS "Outs 2 e 4 e Combinatória" que já está no ar (.nj, .nj-*, .ans.num, .vd,
+   .gb-t, .ot-*, .rule, #fb .nx). Só tokens existentes: --gold, --gold3, --ivory, --jade,
+   --panel*, --line*, --amber (all-in), --green (pagar), --blue (desistir). */
+
+/* ---------- SPR fase 1: dois stacks e o pote ---------- */
+.sp-como{max-width:330px;margin:0 auto;font-size:14px;line-height:1.4;color:#cfd8e3;text-wrap:balance}
+.sp-mesa{display:grid;gap:8px;justify-items:center}
+.sp-seat{display:grid;justify-items:center;gap:2px;min-width:210px;padding:7px 14px;border:1px solid var(--line2);background:#0b1821}
+.sp-seat.eu{border-color:rgba(200,155,60,.6);background:rgba(200,155,60,.07)}
+.sp-pos{font:700 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sp-seat.eu .sp-pos{color:var(--gold3)}
+.sp-seat b{font:700 26px/1.05 var(--serif);color:var(--ivory);font-variant-numeric:tabular-nums}
+.sp-seat small{font-size:13px;color:var(--muted)}
+.sp-pote{display:flex;align-items:baseline;gap:8px;padding:5px 16px;border-radius:999px;border:1px dashed rgba(232,200,115,.45)}
+.sp-pote span{font:700 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--gold3)}
+.sp-pote b{font:700 22px/1 var(--serif);color:var(--gold3);font-variant-numeric:tabular-nums}
+@media (max-height:700px){ .sp-seat{padding:5px 12px} .sp-seat b{font-size:22px} .sp-mesa{gap:6px} }
+
+/* ---------- decisão de 2 botões (SPR fase 2 e ICM) ---------- */
+.nj-dec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.nj-dec .btn{flex-direction:column;gap:3px;min-height:62px;padding:8px 10px}
+.nj-dec .btn b{font-size:18px;font-weight:800;line-height:1.1}
+.nj-dec .btn small{font-size:13px;font-weight:700;opacity:.85}
+@media (max-height:700px){ .nj-dec .btn{min-height:54px} .nj-dec .btn b{font-size:17px} }
+.btn.amb{--bd:#ffd36a;color:#1a1206;background:linear-gradient(135deg,transparent calc(50% - .6px),var(--bd) calc(50% - .6px) calc(50% + .7px),transparent calc(50% + .7px)) 0 0/var(--c) var(--c) no-repeat border-box,linear-gradient(315deg,transparent calc(50% - .6px),var(--bd) calc(50% - .6px) calc(50% + .7px),transparent calc(50% + .7px)) 100% 100%/var(--c) var(--c) no-repeat border-box,linear-gradient(180deg,#f8c44a,#d99a12)}
+.nj-dec .btn.dis{opacity:.38}
+.nj-dec .btn.ok{box-shadow:inset 0 0 0 3px var(--green)}
+.nj-dec .btn.bad{box-shadow:inset 0 0 0 3px #ff6b6b}
+
+/* ---------- gabarito do SPR: régua com as 3 faixas ---------- */
+.sp-regua{margin-top:26px}
+.sp-barra{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:12px}
+.sp-barra i{background:var(--panel3)}
+.sp-barra i.on{background:linear-gradient(90deg,#94702c,#e8c873)}
+.sp-mk{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ivory);box-shadow:0 0 0 2px #0b1016}
+.sp-mk b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font:700 17px/1 var(--serif);color:var(--ivory);white-space:nowrap}
+.sp-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:6px}
+.sp-cols div{padding:6px 6px 7px;font-size:13.5px;line-height:1.25;color:var(--muted);border:1px solid transparent}
+.sp-cols span{display:block;margin-bottom:4px;font-weight:800;color:#cfd8e3}
+.sp-cols small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.sp-cols div.on{border-color:rgba(200,155,60,.55);background:rgba(200,155,60,.08);color:var(--ivory)}
+.sp-cols div.on span{color:var(--gold3)}
+.sp-pr{display:flex;gap:8px;margin:8px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.sp-pr svg{flex:none;width:17px;height:17px;margin-top:1px;color:var(--gold3)}
+.sp-pr b{color:#cfd8e3}
+
+/* ---------- ICM: prêmios em degraus, stacks, confronto ---------- */
+body.playing #qbox.nj.ic{gap:4px}
+.ic-blk{display:grid;gap:5px}
+.ic-blk .nj-lb small{font:600 12.5px/1 var(--font);letter-spacing:0;text-transform:none;color:var(--dim)}
+.ic-pr{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:clamp(50px,9dvh,84px);padding:0 4px}
+.ic-pb{flex:1;max-width:40px;height:100%;display:grid;grid-template-rows:auto 1fr auto;justify-items:stretch;text-align:center}
+.ic-pb small{font:700 12.5px/1.2 var(--font);color:var(--gold3);font-variant-numeric:tabular-nums}
+.ic-pb i{align-self:end;display:block;background:linear-gradient(180deg,#e8c873,#94702c)}
+.ic-pb span{margin-top:3px;font:700 12px/1 var(--cond);letter-spacing:.06em;color:var(--muted)}
+.ic-pb.z i{background:none;border:1.5px dashed #3c5b6b}
+.ic-pb.z small{color:var(--dim)}
+.ic-seats{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));gap:4px}
+.ic-s{position:relative;display:grid;justify-items:center;gap:2px;padding:5px 2px 6px;background:#0b1821;border:1px solid var(--line)}
+.ic-s span{font:700 12.5px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ic-s b{font:700 17px/1 var(--serif);color:#cfd8e3;font-variant-numeric:tabular-nums}
+.ic-s.eu{border-color:var(--gold);background:rgba(200,155,60,.1)}
+.ic-s.eu span{color:var(--gold3)} .ic-s.eu b{color:var(--ivory)}
+.ic-s.ai{border-color:rgba(245,179,36,.75)}
+.ic-s span{display:flex;align-items:center;gap:4px}
+.ic-s em{padding:1px 3px;font:800 12px/1 var(--cond);font-style:normal;letter-spacing:.06em;color:#1a1206;background:var(--amber)}
+.ic-vs{display:grid;grid-template-columns:auto auto auto 1fr;align-items:end;gap:8px;justify-content:center;padding:0 4px}
+.ic-h{display:grid;justify-items:center;gap:4px}
+.ic-h .cards{--cw:clamp(34px,min(11vw,6.6dvh),48px);gap:4px}
+.ic-x{align-self:center;margin-top:16px;font:italic 700 15px/1 var(--serif);color:var(--muted)}
+.ic-eq{display:grid;justify-items:end;gap:3px;align-self:center;margin-top:16px}
+.ic-eq span{font:700 12.5px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ic-eq b{font:700 24px/1 var(--serif);color:var(--jade);font-variant-numeric:tabular-nums}
+.nj.ic .nj-ask{font-size:15px}
+.nj.ic .nj-ask em{display:block;margin-top:2px;font-size:17px}
+@media (max-height:700px){ .ic-pr{height:48px} .ic-s{padding:4px 2px 5px} .ic-s b{font-size:16px} .nj.ic .nj-ask{font-size:14.5px} }
+
+/* gabarito do ICM: reaproveita .ot-row (barra na mesma escala) */
+.gb-t small{font:600 12.5px/1 var(--font);letter-spacing:0;text-transform:none;color:var(--dim)}
+.ic-val .ot-row.pg i{background:linear-gradient(90deg,#17a34a,#26d466)} .ic-val .ot-row.pg b{color:var(--green)}
+.ic-val .ot-row.ds i{background:linear-gradient(90deg,#2f6fe0,#4b8ff7)} .ic-val .ot-row.ds b{color:#6aa2ff}
+.ic-need .ot-row.fx i{background:#5d6b7c} .ic-need .ot-row.fx b{color:#cfd8e3}
+.ot-cmp.ic-val,.ot-cmp.ic-need{gap:6px}
+.ic-val .ot-row,.ic-need .ot-row{grid-template-columns:96px 1fr 62px}
+@media (max-height:700px){ .ot-cmp.ic-val,.ot-cmp.ic-need{gap:4px;margin-top:5px} .ic-val .ot-row b,.ic-need .ot-row b{font-size:16px} }
 </style>
 </head>
 <body>
@@ -2555,7 +2643,7 @@ body.playing #qbox.nj{justify-content:space-evenly;gap:6px;text-align:center}
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=e2e9a6c27f';
+    s.src = 'app.js?v=c0c8cbde78';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
