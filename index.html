@@ -2732,6 +2732,16 @@ body.playing #qbox.nj.ic{gap:4px}
 /* Ranges é estudo só do pré-flop: some na aba Pós-flop */
 .v3-tela-train[data-aba="pos"] .v3-rg{display:none}
 .v3-tela-train[data-aba="pos"] .v3-at{grid-template-columns:1.5fr 1fr}
+
+/* fundo: fios de energia (substitui a malha hexagonal) */
+/* Opção 3 · Fios de energia: fundo liso azul-noite e três fios dourados finos que entram pelas bordas
+   (um único desenho esticado na tela, nada repetido). */
+body{background:
+  radial-gradient(120% 30% at 50% -6%,rgba(200,155,60,.08),transparent 65%),
+  radial-gradient(150% 110% at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%),
+  linear-gradient(180deg,#07111a,#04080d 60%);
+  background-attachment:fixed}
+body:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 860' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23e8c873' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23e8c873' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8c873' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1'%3E%3Cpath d='M-10 120 C80 90 120 200 40 300 S-20 470 20 560'/%3E%3Cpath d='M410 210 C320 260 300 380 380 470 S420 640 360 760'/%3E%3Cpath d='M-10 700 C90 660 200 760 300 720 S390 640 410 660' stroke-opacity='.7'/%3E%3C/g%3E%3Cg fill='%23fff0b0'%3E%3Ccircle cx='40' cy='300' r='1.6' opacity='.7'/%3E%3Ccircle cx='380' cy='470' r='1.6' opacity='.7'/%3E%3Ccircle cx='300' cy='720' r='1.4' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:.55}
 </style>
 </head>
 <body>
