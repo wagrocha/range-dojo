@@ -2742,6 +2742,61 @@ body{background:
   linear-gradient(180deg,#07111a,#04080d 60%);
   background-attachment:fixed}
 body:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 860' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23e8c873' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23e8c873' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8c873' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='1'%3E%3Cpath d='M-10 120 C80 90 120 200 40 300 S-20 470 20 560'/%3E%3Cpath d='M410 210 C320 260 300 380 380 470 S420 640 360 760'/%3E%3Cpath d='M-10 700 C90 660 200 760 300 720 S390 640 410 660' stroke-opacity='.7'/%3E%3C/g%3E%3Cg fill='%23fff0b0'%3E%3Ccircle cx='40' cy='300' r='1.6' opacity='.7'/%3E%3Ccircle cx='380' cy='470' r='1.6' opacity='.7'/%3E%3Ccircle cx='300' cy='720' r='1.4' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:.55}
+
+/* sem conta: só a tela de entrar, sem rodapé nem chip de XP */
+body.semconta .nav,body.semconta .chip-xp,body.semconta .back-btn{display:none!important}
+
+/* ================= tela Entrar / Criar conta (Portal) ================= */
+body.semconta:has(.lgn) .topbar{display:none}
+body.semconta:has(.lgn) main{padding-top:calc(14px + var(--safe-t));padding-bottom:calc(16px + var(--safe-b))}
+.lgn{min-height:calc(100dvh - 30px - var(--safe-t) - var(--safe-b));display:flex;flex-direction:column}
+.lg-hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lg-em svg{display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(200,155,60,.35))}
+.lg-nome{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.lg-rp{font:700 40px/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff7dc 0%,#f0d58a 45%,#c89b3c 70%,#8a6526 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #2a1d08) drop-shadow(0 0 16px rgba(232,200,115,.25))}
+.lg-lg{display:flex;align-items:center;gap:10px;margin-top:6px;font:700 15px var(--cond);letter-spacing:.5em;text-transform:uppercase;color:var(--gold);padding-left:.5em}
+.lg-lg i{display:block;width:38px;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}.lg-lg i:last-child{transform:scaleX(-1)}
+.lg-sub{margin:10px 0 0;font-size:14px;color:var(--muted);max-width:290px;line-height:1.4}
+.lg-f{display:flex;flex-direction:column;gap:5px}
+.lg-f label{font:700 12px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--gold3)}
+.lg-in{min-height:50px;font-size:16px!important;padding:0 14px;background:rgba(4,10,16,.85)!important;border:1px solid var(--line2)!important;border-radius:0!important;color:var(--text)}
+.lg-in:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(200,155,60,.18)}
+.lg-pw{position:relative}.lg-pw .lg-in{width:100%;padding-right:52px}
+.lg-olho{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.lg-olho[aria-pressed="true"]{color:var(--gold3)}.lg-olho svg{width:20px;height:20px}
+.lg-go{border:0;cursor:pointer;width:100%;min-height:54px;font:800 17px var(--font);letter-spacing:.02em;color:#0b1820;
+  background:linear-gradient(180deg,#fff0b8,var(--gold3) 35%,var(--gold) 70%,#a67b2c);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);
+  filter:drop-shadow(0 6px 14px rgba(200,155,60,.3))}
+.lg-lnk{min-height:44px;padding:0 6px;font-size:14px;text-decoration:none;color:var(--gold3);font-weight:700}
+.lg-esq{align-self:center;color:var(--muted);font-weight:600}
+.lg-tr{margin:0;text-align:center;font-size:14px;color:var(--muted)}
+.lg-tit{font:700 20px var(--serif);color:var(--ivory)}
+
+/* A · Portal */
+.lg-A{justify-content:space-between;gap:16px}
+.lg-A .lg-hero{padding-top:18px;flex:1;justify-content:center}
+.lg-A .lg-halo{position:absolute;top:0;left:50%;width:300px;height:300px;margin-left:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,200,115,.22),rgba(63,201,192,.06) 45%,transparent 70%)}
+.lg-A .lg-em{position:relative;margin-bottom:8px}
+.lg-A .lg-painel{display:flex;flex-direction:column;gap:12px;padding:14px 16px 6px;background:linear-gradient(180deg,rgba(15,34,48,.92),rgba(8,19,27,.96));
+  box-shadow:inset 0 0 0 1px rgba(232,200,115,.5);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px)}
+.lg-abas{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line2);margin:-4px -4px 2px}
+.lg-abas button{min-height:46px;font:700 14px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);position:relative}
+.lg-abas button.on{color:var(--gold3)}.lg-abas button.on:after{content:"";position:absolute;left:20%;right:20%;bottom:-1px;height:3px;background:var(--gold)}
+
+/* telas baixas e teclado aberto: o formulário manda, a arte encolhe ou sai */
+@media (max-height:700px){
+  .lg-A .lg-em svg{width:104px;height:auto}.lg-A .lg-halo{width:220px;height:220px;margin-left:-110px}
+  .lg-rp{font-size:32px}.lg-sub{display:none}
+  .lg-in{min-height:46px}.lg-go{min-height:50px}
+}
+@media (max-height:520px){
+  .lg-A .lg-em,.lg-A .lg-halo,.lg-sub,.lg-lg{display:none}
+  .lg-A .lg-hero{flex:0;padding-top:0}.lg-rp{font-size:24px}
+  .lg-A{gap:8px;justify-content:flex-start}.lg-abas button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2851,7 +2906,7 @@ body:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=7a36c1d4b6';
+    s.src = 'app.js?v=e7dce961d7';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
