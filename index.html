@@ -2797,6 +2797,49 @@ body.semconta:has(.lgn) main{padding-top:calc(14px + var(--safe-t));padding-bott
   .lg-A .lg-hero{flex:0;padding-top:0}.lg-rp{font-size:24px}
   .lg-A{gap:8px;justify-content:flex-start}.lg-abas button{min-height:44px}
 }
+
+/* selo do estudo (ações possíveis da mão) e linha do gabarito */
+.es-selo{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:30px;padding:3px 8px 3px 7px;border-radius:999px;background:rgba(200,155,60,.08);box-shadow:inset 0 0 0 1px rgba(200,155,60,.55)}
+.es-selo small{font:700 10.5px var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--gold3);margin-right:2px}
+.es-ac{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font:800 11px/1 var(--font);letter-spacing:.04em;
+  color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 55%,transparent)}
+.es-gab{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;padding:7px 9px;border-left:3px solid #f5b324;background:rgba(245,179,36,.08);font-size:13px;line-height:1.35;color:var(--text)}
+.es-gab svg{flex:none;width:16px;height:16px;color:#f5b324;margin-top:1px}
+/* linha do selo: selo e stack quebram entre si; o "?" fica sempre no alto à direita */
+.es-topo{flex-wrap:nowrap;align-items:flex-start}
+.es-linha{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.es-topo .help-btn{flex:none;margin-left:auto}
+.es-st{white-space:nowrap}
+@media (max-width:370px){.es-selo{gap:3px;padding:3px 6px}.es-selo small{letter-spacing:.1em}.es-ac{padding:0 5px;font-size:10.5px}}
+/* nome da categoria + ações do estudo; stack sob as cartas do herói */
+.es-selo{flex-wrap:nowrap;gap:6px;padding:3px 6px 3px 9px}
+.es-cat{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:12.5px;color:var(--text);white-space:nowrap}
+.es-cat svg{width:14px;height:14px;color:var(--gold3)}
+.es-acs{display:inline-flex;gap:3px}
+.es-ac{white-space:nowrap}
+.es-gab .act,.fb .act{white-space:nowrap}
+.tcards{position:relative;display:flex;flex-direction:column;align-items:center}
+.es-stack{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:4px;font:700 13px/18px var(--cond);letter-spacing:.06em;color:var(--gold3);
+  background:rgba(4,8,13,.85);box-shadow:inset 0 0 0 1px rgba(200,155,60,.55)}
+@media (max-width:370px){.es-cat{font-size:11.5px}.es-selo{gap:4px;padding:3px 5px 3px 7px}}
+.es-nw{white-space:nowrap;font-weight:800}
+/* nome do estudo em destaque (sem as ações) */
+.es-selo{min-height:32px;padding:4px 12px 4px 9px;border-radius:2px;gap:0;
+  background:linear-gradient(180deg,rgba(232,200,115,.16),rgba(200,155,60,.06));box-shadow:inset 0 0 0 1px rgba(200,155,60,.7),inset 0 -2px 0 rgba(200,155,60,.45);
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.es-cat{gap:6px;font:700 16px/1.1 var(--serif);letter-spacing:.02em;color:var(--ivory)}
+.es-cat svg{width:16px;height:16px;color:var(--gold3)}
+@media (max-width:370px){.es-cat{font-size:15px}}
+/* palavra ESTUDO antes do nome, no mesmo destaque; nunca quebra */
+.es-selo{gap:8px;white-space:nowrap;flex-wrap:nowrap;max-width:100%}
+.es-k{font:700 10.5px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--gold3)}
+.es-topo .es-linha{flex-wrap:nowrap}
+@media (max-width:370px){.es-cat{font-size:14px}.es-k{font-size:10px;letter-spacing:.12em}.es-selo{gap:6px;padding:4px 9px 4px 8px}}
+/* destaque do estudo em pílula, borda dourada fina e brilho suave */
+.es-selo{border-radius:999px;clip-path:none;padding:4px 14px 4px 12px;
+  background:linear-gradient(180deg,rgba(232,200,115,.12),rgba(200,155,60,.04));
+  box-shadow:inset 0 0 0 1px rgba(232,200,115,.85),0 0 8px rgba(232,200,115,.28),inset 0 0 10px rgba(232,200,115,.12)}
+@media (max-width:370px){.es-selo{padding:4px 11px 4px 10px}}
 </style>
 </head>
 <body>
@@ -2906,7 +2949,7 @@ body.semconta:has(.lgn) main{padding-top:calc(14px + var(--safe-t));padding-bott
 (function () {
   function vai() {
     var s = document.createElement('script');
-    s.src = 'app.js?v=e7dce961d7';
+    s.src = 'app.js?v=d7607be19b';
     s.onerror = function () {
       var t = document.querySelector('#splash .sp-s');
       if (t) t.textContent = 'Sem conexão — toque para tentar de novo';
